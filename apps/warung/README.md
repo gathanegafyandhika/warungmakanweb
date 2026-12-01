@@ -74,12 +74,13 @@ Isi `.env.local` pada langkah [Environment variables](#7-environment-variables).
    - Mengaktifkan RLS.
    - Membuat bucket Storage `menu-images`.
 4. Jalankan file `apps/warung/supabase/admin.sql`.
+5. Jalankan file `apps/warung/supabase/stock.sql` untuk mengaktifkan manajemen stok.
    - Membuat tabel `profiles`.
    - Membuat role `admin` dan `seller`.
    - Membuat trigger profil otomatis untuk user baru.
    - Menambahkan policy admin.
-5. Buka **Authentication → Users**, lalu buat user pertama.
-6. Promosikan user tersebut menjadi admin:
+6. Buka **Authentication → Users**, lalu buat user pertama.
+7. Promosikan user tersebut menjadi admin:
 
 ```sql
 update public.profiles
@@ -87,11 +88,11 @@ set role = 'admin'
 where email = 'email-admin@example.com';
 ```
 
-7. Opsional: jalankan `apps/warung/supabase/seed.sql` untuk mengisi contoh toko, kategori, dan menu. Seed memakai user pertama di `auth.users`.
+8. Opsional: jalankan `apps/warung/supabase/seed.sql` untuk mengisi contoh toko, kategori, dan menu. Seed memakai user pertama di `auth.users`.
 
-8. Buka **Authentication → Providers → Email**, matikan **Enable signup** jika aplikasi hanya boleh diakses lewat akun yang dibuat admin.
+9. Buka **Authentication → Providers → Email**, matikan **Enable signup** jika aplikasi hanya boleh diakses lewat akun yang dibuat admin.
 
-9. Buka **Project Settings → API**, salin:
+10. Buka **Project Settings → API**, salin:
    - Project URL
    - `anon public` key
    - `service_role` key
@@ -172,6 +173,7 @@ Buat `apps/warung/.env.local`:
 NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
 SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
+CRON_SECRET=your-cron-secret
 NEXT_PUBLIC_SITE_URL=http://localhost:3001
 ```
 
@@ -180,6 +182,7 @@ NEXT_PUBLIC_SITE_URL=http://localhost:3001
 | `NEXT_PUBLIC_SUPABASE_URL` | Ya | Browser + server | URL project Supabase |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Ya | Browser + server | Key publik untuk Auth dan RLS |
 | `SUPABASE_SERVICE_ROLE_KEY` | Ya untuk admin | Server saja | Membuat akun penjual dan operasi admin |
+| `CRON_SECRET` | Ya untuk reset otomatis | Server saja | Melindungi endpoint Vercel Cron |
 | `NEXT_PUBLIC_SITE_URL` | Tidak | Metadata | URL publik aplikasi |
 
 Tanpa `SUPABASE_SERVICE_ROLE_KEY`, panel admin tetap bisa dibuka, tetapi pembuatan akun penjual akan gagal dengan pesan konfigurasi.
@@ -302,6 +305,7 @@ apps/warung/
 ├── supabase/
 │   ├── schema.sql          # Tabel, RLS, storage
 │   ├── admin.sql           # Profiles, role, policy admin, index
+│   ├── stock.sql           # Kolom stok, log, RPC atomik, reset
 │   └── seed.sql            # Data contoh
 └── .env.example
 ```

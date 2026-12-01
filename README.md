@@ -1,114 +1,302 @@
-# monorepo-fullstack
+# Warung Makan Web
 
-Reusable NestJS + React fullstack starter.
+Aplikasi web untuk mengelola warung makan secara terpusat: halaman publik pelanggan, dashboard penjual, panel admin, dan manajemen stok harian.
 
-## Stack
+![Status build](https://img.shields.io/badge/build-passing-1c4b3a)
+![Next.js](https://img.shields.io/badge/Next.js-16-black)
+![Supabase](https://img.shields.io/badge/Supabase-Postgres%20%2B%20Auth-3ecf8e)
+![License](https://img.shields.io/badge/license-MIT-blue)
 
-- pnpm 10 + Turborepo
-- API: NestJS 11, Express 5, Prisma 6, Vitest, Swagger in dev
-- Web: Vite 8, React 19, TanStack Router/Query, shadcn/ui
-- Contracts: shared zod schemas and permission catalog
+> Aplikasi utama berada di [`apps/warung`](./apps/warung). Panduan instalasi lengkap tersedia di [`apps/warung/README.md`](./apps/warung/README.md).
 
-## Features
+## Fitur utama
 
-- Auth: JWT access token + rotating refresh cookie, forgot/reset password (web link or mobile OTP), invites, email verification, session list/revoke.
-- RBAC: roles, permission catalog, `self|team|all` scopes, fail-closed guards.
-- Two-factor (TOTP): role-required or opt-in from the account page, QR enrolment, single-use backup codes (download + login fallback), reset/disable with password.
-- Users: list/sort/filter, bulk actions, soft delete/restore, CSV/XLSX export, CSV import with preview.
-- Audit log with filters and CSV export; per-user activity.
-- Notifications: in-app + FCM push, per-user push opt-out, global push switch.
-- Announcements: drafts, pinning, image upload, push on publish.
-- Settings: branding (name, tagline, description, logo, banner), contact (email, phone), address/location (district, city, province, country, postal code, latitude/longitude), currency, timezone, login notice, email footer, push toggle and cleanup retention; security limits shown from `SECURITY_POLICY`.
-- System status: DB/Redis checks, Prometheus-style `/api/v1/metrics`, optional Sentry error tracking.
-- Webhooks: verified, idempotent Midtrans payment notifications; admin list with failed-event replay.
-- API keys: create (secret shown once, stored hashed), toggle, delete.
-- Maintenance: daily cleanup job plus manual run endpoint for expired tokens, old webhooks and read notifications.
-- Email: branded responsive HTML templates (logo, tagline, button/OTP, footer, address) with plain-text fallback.
-- Files: avatar, private attachments, MinIO/S3 optional.
+### 1. Halaman publik pelanggan
 
-## Setup
+Pelanggan dapat melihat informasi terbaru warung tanpa login:
 
-```bash
-pnpm install
-cp .env.example .env
-cp apps/web/.env.example apps/web/.env
-docker compose up -d postgres redis mailpit minio
-pnpm --filter @workspace/api exec prisma migrate deploy
-pnpm --filter @workspace/api db:seed
+- nama dan tagline warung;
+- status buka/tutup;
+- jam operasional;
+- daftar menu;
+- filter kategori;
+- pencarian menu;
+- status menu tersedia atau habis;
+- alamat dan peta OpenStreetMap;
+- tombol Google Maps;
+- WhatsApp dan Instagram.
+
+![Halaman publik](./docs/screenshots/public-home.png)
+
+### 2. Login berbasis Supabase Auth
+
+Satu halaman login digunakan oleh admin dan penjual. Setelah login, pengguna diarahkan berdasarkan role:
+
+- `admin` → `/admin`
+- `seller` → `/dashboard`
+
+![Halaman login](./docs/screenshots/login.png)
+
+Password tidak disimpan di source code. Autentikasi menggunakan Supabase Email/Password.
+
+### 3. Dashboard penjual
+
+Penjual hanya dapat mengelola warung miliknya sendiri:
+
+- ringkasan menu dan kategori;
+- profil warung;
+- alamat dan koordinat lokasi;
+- status buka/tutup;
+- CRUD menu;
+- upload foto menu;
+- CRUD kategori;
+- pengaturan ketersediaan menu;
+- stok harian dan riwayat perubahan stok.
+
+Route utama:
+
+```text
+/dashboard
+/dashboard/profil
+/dashboard/lokasi
+/dashboard/menu
+/dashboard/kategori
+/dashboard/stok
 ```
 
-## Development
+### 4. Manajemen stok
 
-```bash
-pnpm --filter @workspace/api start:dev
-pnpm --filter web dev
+Stok dikelola per menu dan tersimpan di Supabase:
+
+- stok saat ini;
+- target stok harian;
+- batas minimum stok;
+- satuan stok, misalnya `porsi` atau `gelas`;
+- tambah stok;
+- kurangi stok;
+- koreksi stok;
+- catatan perubahan;
+- status Aman, Menipis, atau Habis;
+- stok tidak boleh negatif;
+- setiap perubahan tercatat di `stock_logs`;
+- fungsi SQL atomik mencegah konflik saat ada perubahan bersamaan;
+- stok 0 otomatis ditampilkan sebagai “Habis hari ini”.
+
+### 5. Panel admin
+
+Admin dapat memantau seluruh sistem:
+
+- statistik akun, warung, dan menu;
+- membuat akun penjual;
+- mengaktifkan atau menonaktifkan akun penjual;
+- melihat semua warung;
+- mengedit data warung;
+- menghapus warung;
+- melihat laporan stok lintas warung.
+
+Route admin:
+
+```text
+/admin
+/admin/penjual
+/admin/warung
+/admin/warung/[id]
+/admin/stok
 ```
 
-Swagger is available outside production at `/api/docs` (`/api/docs-json`, `/api/docs-yaml`). API dev watches `apps/api/src` and `packages/contracts/dist`. Contract source changes are rebuilt by the API dev command, then the API restarts.
+### 6. Reset stok harian
 
-## Verification
+Reset stok dijalankan melalui Vercel Cron pada pukul 05.30 WIB atau 22.30 UTC.
 
-```bash
-pnpm lint
-pnpm typecheck
-pnpm test
-pnpm build
-pnpm smoke
+Endpoint:
+
+```text
+/api/cron/daily-stock-reset
 ```
 
-E2E:
+Reset hanya diterapkan pada menu yang mengaktifkan pelacakan stok dan tercatat sebagai `reset_harian`.
 
-```bash
-docker compose up -d postgres_test
-cd apps/api && DATABASE_URL=postgresql://app:app@localhost:5433/app_test pnpm exec prisma migrate deploy
-pnpm --filter @workspace/api test:e2e
+## Teknologi
+
+- Next.js 16 App Router
+- TypeScript
+- Tailwind CSS v4
+- Supabase Postgres
+- Supabase Auth
+- Supabase Storage
+- Supabase Row Level Security
+- Next.js Server Actions
+- Vercel Cron
+- Leaflet + OpenStreetMap
+- Zod
+- React Hook Form
+- Lucide React
+- Sonner toast
+
+## Struktur repository
+
+```text
+warungmakanweb/
+├── apps/
+│   └── warung/
+│       ├── app/
+│       │   ├── actions/
+│       │   ├── admin/
+│       │   ├── api/cron/
+│       │   ├── dashboard/
+│       │   ├── login/
+│       │   └── page.tsx
+│       ├── components/
+│       ├── lib/
+│       ├── supabase/
+│       │   ├── schema.sql
+│       │   ├── admin.sql
+│       │   ├── stock.sql
+│       │   └── seed.sql
+│       ├── proxy.ts
+│       └── README.md
+├── docs/
+│   └── screenshots/
+├── .env.example
+├── .gitignore
+├── package.json
+├── pnpm-workspace.yaml
+└── README.md
 ```
 
-## Warung dashboard (`apps/warung`)
+## Instalasi cepat
 
-Next.js + Supabase app for a small food stall: public menu/map page plus a
-seller dashboard. It is a `warung` workspace package and deploys to Vercel on
-its own.
+Persyaratan:
 
-```bash
-cp apps/warung/.env.example apps/warung/.env.local   # fill Supabase URL + anon key
-pnpm --filter warung dev                             # http://localhost:3001
-pnpm --filter warung build
-```
+- Node.js `20.19+`
+- pnpm `9+`, disarankan pnpm `10`
+- project Supabase
 
-Setup and deploy steps live in [apps/warung/README.md](apps/warung/README.md).
-On Vercel, set **Root Directory** to `apps/warung` and add the three
-`NEXT_PUBLIC_*` environment variables.
-
-## Production checklist
-
-- Copy `.env.production.example` to `.env.production` and set secrets.
-- Use strong `JWT_ACCESS_SECRET`, `REFRESH_TOKEN_PEPPER`, `SUPER_ADMIN_PASSWORD`, and `DB_PASSWORD`.
-- Set `CORS_ORIGIN` to the exact web origin.
-- Set `VITE_API_BASE_URL` to the public API URL including `/api/v1`.
-- Run migrations before serving traffic: `prisma migrate deploy`.
-- Keep API and web behind HTTPS; refresh cookie uses `Secure`.
-- Set `SENTRY_DSN` to enable error tracking; scrape `/api/v1/metrics` for basic Node metrics.
-- Run smoke checks after deploy: `API_BASE_URL=https://api.example.com/api/v1 pnpm smoke`.
-- Enable Renovate for this repository; config lives in `.github/renovate.json`.
-
-## Docker
-
-The values below are placeholders for a local try-out only; use real secrets anywhere else.
+Install dependency:
 
 ```bash
-DB_PASSWORD=change-me \
-JWT_ACCESS_SECRET=change-me-32-bytes-minimum-secret-value \
-REFRESH_TOKEN_PEPPER=change-me-refresh-pepper \
-CORS_ORIGIN=http://localhost:8080 \
-VITE_API_BASE_URL=http://localhost:3000/api/v1 \
-docker compose -f docker-compose.prod.yml up --build
+corepack pnpm install
 ```
 
-## Security
+Buat environment lokal:
 
-See [SECURITY.md](SECURITY.md) to report a vulnerability.
+```bash
+cp apps/warung/.env.example apps/warung/.env.local
+```
 
-## License
+Windows PowerShell:
 
-[MIT](LICENSE)
+```powershell
+Copy-Item apps/warung/.env.example apps/warung/.env.local
+```
+
+Isi environment:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
+CRON_SECRET=your-cron-secret
+NEXT_PUBLIC_SITE_URL=http://localhost:3001
+```
+
+Jalankan SQL Supabase dengan urutan:
+
+```text
+apps/warung/supabase/schema.sql
+apps/warung/supabase/admin.sql
+apps/warung/supabase/stock.sql
+apps/warung/supabase/seed.sql  # opsional
+```
+
+Jalankan aplikasi:
+
+```bash
+corepack pnpm --filter warung dev
+```
+
+Buka:
+
+```text
+http://localhost:3001
+```
+
+## Membuat admin pertama
+
+Buat user melalui Supabase Authentication, lalu jalankan:
+
+```sql
+update public.profiles
+set role = 'admin',
+    is_active = true
+where email = 'email-admin@example.com';
+```
+
+Login melalui:
+
+```text
+http://localhost:3001/login?redirect=/admin
+```
+
+## Validasi lokal
+
+```bash
+corepack pnpm --filter warung typecheck
+corepack pnpm --filter warung build
+```
+
+## Deploy ke Vercel
+
+1. Import repository ini ke Vercel.
+2. Set **Root Directory** ke `apps/warung`.
+3. Tambahkan environment variables:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - `SUPABASE_SERVICE_ROLE_KEY`
+   - `CRON_SECRET`
+   - `NEXT_PUBLIC_SITE_URL`
+4. Jalankan deploy.
+5. Tambahkan URL Vercel ke Supabase Authentication URL Configuration.
+
+Detail deploy dan troubleshooting tersedia di [`apps/warung/README.md`](./apps/warung/README.md).
+
+## Keamanan
+
+- `.env.local` tidak boleh di-commit.
+- `SUPABASE_SERVICE_ROLE_KEY` hanya boleh digunakan di server.
+- Jangan menambahkan service-role key dengan prefix `NEXT_PUBLIC_`.
+- RLS menjadi lapisan utama pembatasan data.
+- Role admin dan status akun diperiksa di server layout dan Server Actions.
+- Jika service-role key pernah dibagikan, segera lakukan rotate dari Supabase Dashboard.
+
+## Screenshot
+
+Screenshot berada di [`docs/screenshots`](./docs/screenshots):
+
+| Fitur | File |
+|---|---|
+| Halaman publik | [`public-home.png`](./docs/screenshots/public-home.png) |
+| Login | [`login.png`](./docs/screenshots/login.png) |
+
+Screenshot halaman admin dan dashboard membutuhkan sesi login Supabase, sehingga dapat ditambahkan setelah akun admin tersedia di browser.
+
+## Git workflow
+
+```bash
+git checkout -b feat/nama-fitur
+corepack pnpm --filter warung typecheck
+corepack pnpm --filter warung build
+git add .
+git commit -m "feat: deskripsi perubahan"
+git push -u origin feat/nama-fitur
+```
+
+Repository:
+
+```text
+https://github.com/gathanegafyandhika/warungmakanweb
+```
+
+## Lisensi
+
+MIT

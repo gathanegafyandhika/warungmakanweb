@@ -34,7 +34,7 @@ export const getPublicData = cache(async (): Promise<PublicData> => {
     supabase
       .from("menu_items")
       .select(
-        "id, category_id, name, description, price, image_url, is_available, sort_order",
+        "id, store_id, category_id, name, description, price, image_url, is_available, track_stock, stock, daily_stock, minimum_stock, stock_unit, sort_order",
       )
       .eq("store_id", store.id)
       .order("sort_order", { ascending: true })
@@ -82,7 +82,7 @@ export async function getDashboardData() {
     supabase
       .from("menu_items")
       .select(
-        "id, category_id, name, description, price, image_url, is_available, sort_order",
+        "id, store_id, category_id, name, description, price, image_url, is_available, track_stock, stock, daily_stock, minimum_stock, stock_unit, sort_order",
       )
       .eq("store_id", store.id)
       .order("sort_order", { ascending: true }),

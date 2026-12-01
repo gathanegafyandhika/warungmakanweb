@@ -69,6 +69,11 @@ export const menuSchema = z.object({
   category_id: z.string().trim().max(64).nullable(),
   image_url: z.string().trim().max(500, "URL foto maksimal 500 karakter.").nullable(),
   is_available: z.boolean(),
+  track_stock: z.boolean().optional(),
+  stock: z.number().int().min(0).max(100000).optional(),
+  daily_stock: z.number().int().min(0).max(100000).optional(),
+  minimum_stock: z.number().int().min(0).max(100000).optional(),
+  stock_unit: z.string().trim().min(1).max(20).optional(),
   sort_order: z.number().int().min(0).max(9999),
 })
 

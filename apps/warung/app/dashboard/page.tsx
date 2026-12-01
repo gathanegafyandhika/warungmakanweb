@@ -4,6 +4,7 @@ import { DashboardHeader, StatCard } from "@/components/dashboard-card"
 import { SetupStore } from "@/components/dashboard/setup-store"
 import { getDashboardData } from "@/lib/data"
 import { formatRupiah } from "@/lib/format"
+import { isMenuAvailable, isStockLow } from "@/lib/types"
 import { isSupabaseConfigured } from "@/lib/supabase/config"
 
 export const dynamic = "force-dynamic"
@@ -14,7 +15,8 @@ export default async function DashboardPage() {
   const { store, categories, menu } = await getDashboardData()
   if (!store) return <SetupStore />
 
-  const available = menu.filter((item) => item.is_available).length
+  const available = menu.filter(isMenuAvailable).length
+  const lowStock = menu.filter(isStockLow).length
   const cheapest = menu.length ? Math.min(...menu.map((item) => item.price)) : 0
 
   return (
@@ -30,7 +32,7 @@ export default async function DashboardPage() {
         <StatCard label="Total menu" value={menu.length} detail="Semua item di daftar menu" icon={Utensils} />
         <StatCard label="Tersedia" value={available} detail={`${menu.length - available} item ditandai habis`} icon={CircleCheck} />
         <StatCard label="Kategori" value={categories.length} detail="Pengelompokan menu" icon={Tags} />
-        <StatCard label="Harga terendah" value={cheapest ? formatRupiah(cheapest) : "—"} detail="Dari menu yang ada" icon={CircleSlash} />
+        <StatCard label="Stok menipis" value={lowStock} detail="Perlu segera ditambah" icon={CircleSlash} />
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[1.25fr_.75fr]">

@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { LayoutDashboard, LogOut, MapPin, Menu, Settings2, Store, Tags, X } from "lucide-react"
+import { Boxes, LayoutDashboard, LogOut, MapPin, Menu, Settings2, Store, Tags, X } from "lucide-react"
 import { useState } from "react"
 import { signOut } from "@/app/actions/auth"
 import type { Store as StoreType } from "@/lib/types"
@@ -13,6 +13,7 @@ const navigation = [
   { href: "/dashboard/profil", label: "Profil toko", icon: Store },
   { href: "/dashboard/lokasi", label: "Lokasi", icon: MapPin },
   { href: "/dashboard/menu", label: "Menu", icon: Menu },
+  { href: "/dashboard/stok", label: "Stok harian", icon: Boxes },
   { href: "/dashboard/kategori", label: "Kategori", icon: Tags },
 ]
 

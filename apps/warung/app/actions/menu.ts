@@ -18,6 +18,11 @@ export async function saveMenu(input: MenuInput): Promise<ActionResult> {
     category_id: blankToNull(parsed.data.category_id ?? ""),
     image_url: blankToNull(parsed.data.image_url ?? ""),
     is_available: parsed.data.is_available,
+    track_stock: parsed.data.track_stock ?? false,
+    stock: parsed.data.stock ?? 0,
+    daily_stock: parsed.data.daily_stock ?? 0,
+    minimum_stock: parsed.data.minimum_stock ?? 3,
+    stock_unit: parsed.data.stock_unit ?? "porsi",
     sort_order: parsed.data.sort_order,
   }
 

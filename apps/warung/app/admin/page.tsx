@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ArrowRight, CircleCheck, Store, Users, Utensils } from "lucide-react"
+import { ArrowRight, CircleAlert, CircleCheck, Store, Users, Utensils } from "lucide-react"
 import { DashboardHeader, StatCard } from "@/components/dashboard-card"
 import { getAdminData } from "@/lib/admin-data"
 
@@ -67,6 +67,7 @@ export default async function AdminPage() {
       </div>
 
       <section className="mt-6 rounded-2xl border border-[var(--line)] bg-white">
+        <Link href="/admin/stok" className="flex items-center gap-3 border-b border-[var(--line)] px-5 py-4 text-sm font-bold text-[var(--green)] hover:bg-[var(--cream)]"><CircleAlert className="size-4" /> Buka laporan stok lintas warung <ArrowRight className="ml-auto size-4" /></Link>
         <div className="flex items-center justify-between border-b border-[var(--line)] px-5 py-4">
           <h2 className="font-bold">Warung terdaftar</h2>
           <Link href="/admin/warung" className="text-xs font-bold text-[var(--green)] hover:underline">Kelola semua</Link>

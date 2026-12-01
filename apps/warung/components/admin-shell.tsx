@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { LayoutDashboard, LogOut, Menu, Store, Users, X } from "lucide-react"
+import { Boxes, LayoutDashboard, LogOut, Menu, Store, Users, X } from "lucide-react"
 import { useState } from "react"
 import { signOut } from "@/app/actions/auth"
 import { cn } from "@/lib/cn"
@@ -11,6 +11,7 @@ const navigation = [
   { href: "/admin", label: "Ringkasan", icon: LayoutDashboard },
   { href: "/admin/penjual", label: "Akun penjual", icon: Users },
   { href: "/admin/warung", label: "Data warung", icon: Store },
+  { href: "/admin/stok", label: "Laporan stok", icon: Boxes },
 ]
 
 export function AdminShell({ children, email }: { children: React.ReactNode; email: string }) {

@@ -7,7 +7,7 @@ import { toast } from "sonner"
 import { Loader2, Pencil, Plus, Trash2, TriangleAlert } from "lucide-react"
 import { deleteMenu, saveMenu } from "@/app/actions/menu"
 import { formatRupiah } from "@/lib/format"
-import type { Category, MenuItem } from "@/lib/types"
+import { isMenuAvailable, isStockLow, type Category, type MenuItem } from "@/lib/types"
 
 export function MenuList({ menu, categories }: { menu: MenuItem[]; categories: Category[] }) {
   const router = useRouter()
@@ -24,6 +24,11 @@ export function MenuList({ menu, categories }: { menu: MenuItem[]; categories: C
         category_id: item.category_id,
         image_url: item.image_url,
         is_available: !item.is_available,
+        track_stock: item.track_stock,
+        stock: item.stock,
+        daily_stock: item.daily_stock,
+        minimum_stock: item.minimum_stock,
+        stock_unit: item.stock_unit,
         sort_order: item.sort_order,
       })
       if (result.ok) {
@@ -71,13 +76,13 @@ export function MenuList({ menu, categories }: { menu: MenuItem[]; categories: C
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <p className="font-bold">{item.name}</p>
-                  <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${item.is_available ? "bg-[var(--lime)]/35 text-[var(--green-deep)]" : "bg-[var(--orange)]/15 text-[var(--orange)]"}`}>{item.is_available ? "Tersedia" : "Habis"}</span>
+                  <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${isMenuAvailable(item) ? "bg-[var(--lime)]/35 text-[var(--green-deep)]" : "bg-[var(--orange)]/15 text-[var(--orange)]"}`}>{isMenuAvailable(item) ? "Tersedia" : "Habis"}</span>{isStockLow(item) && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-700">Stok menipis</span>}
                 </div>
                 <p className="mt-1 truncate text-xs text-[var(--muted)]">{categories.find((c) => c.id === item.category_id)?.name ?? "Tanpa kategori"} · urutan {item.sort_order}</p>
               </div>
               <div className="flex items-center gap-2 sm:shrink-0">
                 <span className="mr-auto text-sm font-bold text-[var(--orange)] sm:mr-2">{formatRupiah(item.price)}</span>
-                <button onClick={() => toggle(item)} disabled={pending} className="rounded-lg border border-[var(--line)] px-3 py-2 text-xs font-bold transition hover:bg-[var(--cream)] disabled:opacity-50">{item.is_available ? "Tandai habis" : "Tandai tersedia"}</button>
+                <button onClick={() => toggle(item)} disabled={pending} className="rounded-lg border border-[var(--line)] px-3 py-2 text-xs font-bold transition hover:bg-[var(--cream)] disabled:opacity-50">{isMenuAvailable(item) ? "Tandai habis" : "Tandai tersedia"}</button>
                 <Link href={`/dashboard/menu/${item.id}`} className="rounded-lg p-2 text-[var(--muted)] transition hover:bg-[var(--cream)] hover:text-[var(--green)]" aria-label={`Ubah ${item.name}`}><Pencil className="size-4" /></Link>
                 <button onClick={() => setDeleting(item)} className="rounded-lg p-2 text-[var(--muted)] transition hover:bg-red-50 hover:text-red-600" aria-label={`Hapus ${item.name}`}><Trash2 className="size-4" /></button>
               </div>

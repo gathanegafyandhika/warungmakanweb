@@ -36,6 +36,11 @@ export function MenuForm({
       category_id: item?.category_id ?? null,
       image_url: item?.image_url ?? null,
       is_available: item?.is_available ?? true,
+      track_stock: item?.track_stock ?? false,
+      stock: item?.stock ?? 0,
+      daily_stock: item?.daily_stock ?? 0,
+      minimum_stock: item?.minimum_stock ?? 3,
+      stock_unit: item?.stock_unit ?? "porsi",
       sort_order: item?.sort_order ?? 0,
     },
   })
@@ -120,6 +125,18 @@ export function MenuForm({
             value={watch("image_url")}
             onChange={(url) => setValue("image_url", url, { shouldDirty: true })}
           />
+        </div>
+
+        <div className="sm:col-span-2 rounded-2xl bg-[var(--cream)] p-4">
+          <p className="text-sm font-bold">Manajemen stok</p>
+          <p className="mt-1 text-xs text-[var(--muted)]">Stok 0 otomatis tampil sebagai habis di halaman publik.</p>
+          <div className="mt-4 grid gap-4 sm:grid-cols-4">
+            <label className="text-xs font-semibold">Stok saat ini<input type="number" min="0" className="mt-1.5 w-full rounded-lg border border-[var(--line)] bg-white px-3 py-2 text-sm outline-none focus:border-[var(--green)]" {...register("stock", { valueAsNumber: true })} /></label>
+            <label className="text-xs font-semibold">Target harian<input type="number" min="0" className="mt-1.5 w-full rounded-lg border border-[var(--line)] bg-white px-3 py-2 text-sm outline-none focus:border-[var(--green)]" {...register("daily_stock", { valueAsNumber: true })} /></label>
+            <label className="text-xs font-semibold">Batas minimum<input type="number" min="0" className="mt-1.5 w-full rounded-lg border border-[var(--line)] bg-white px-3 py-2 text-sm outline-none focus:border-[var(--green)]" {...register("minimum_stock", { valueAsNumber: true })} /></label>
+            <label className="text-xs font-semibold">Satuan<input className="mt-1.5 w-full rounded-lg border border-[var(--line)] bg-white px-3 py-2 text-sm outline-none focus:border-[var(--green)]" {...register("stock_unit")} /></label>
+          </div>
+          <label className="mt-4 flex cursor-pointer items-center gap-3 text-sm font-semibold"><input type="checkbox" className="size-5 accent-[var(--green)]" {...register("track_stock")} /> Lacak stok menu ini</label>
         </div>
 
         <div>

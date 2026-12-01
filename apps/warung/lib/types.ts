@@ -6,13 +6,42 @@ export type Category = {
 
 export type MenuItem = {
   id: string
+  store_id?: string
   category_id: string | null
   name: string
   description: string | null
   price: number
   image_url: string | null
   is_available: boolean
+  created_at?: string
+  track_stock?: boolean
+  stock?: number
+  daily_stock?: number
+  minimum_stock?: number
+  stock_unit?: string
   sort_order: number
+}
+
+export type StockLog = {
+  id: number
+  menu_item_id: string
+  store_id: string
+  type: "masuk" | "keluar" | "koreksi" | "reset_harian"
+  amount: number
+  stock_before: number
+  stock_after: number
+  note: string | null
+  actor_id: string | null
+  created_at: string
+  menu_name?: string
+}
+
+export function isMenuAvailable(item: MenuItem) {
+  return item.track_stock ? (item.stock ?? 0) > 0 : item.is_available
+}
+
+export function isStockLow(item: MenuItem) {
+  return Boolean(item.track_stock && (item.stock ?? 0) <= (item.minimum_stock ?? 0) && (item.stock ?? 0) > 0)
 }
 
 export type UserRole = "admin" | "seller"

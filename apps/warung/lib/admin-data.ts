@@ -1,11 +1,13 @@
 import { requireAdmin } from "@/lib/admin"
-import type { Store, UserProfile } from "@/lib/types"
+import type { MenuItem, Store, UserProfile } from "@/lib/types"
 
 export type AdminSeller = UserProfile & {
   store: Pick<Store, "id" | "name" | "is_open" | "address"> | null
 }
 
 export type AdminStore = Pick<Store, "id" | "owner_id" | "name" | "address" | "is_open">
+
+export type AdminStockItem = Pick<MenuItem, "id" | "store_id" | "name" | "stock" | "daily_stock" | "minimum_stock" | "stock_unit" | "track_stock"> & { store_name: string }
 
 export type AdminStats = {
   sellers: number
@@ -28,7 +30,7 @@ export async function getAdminData() {
   if ("error" in admin) return null
 
   const supabase = admin.supabase
-  const [{ data: profiles }, { data: stores }, { count: menuCount }] = await Promise.all([
+  const [{ data: profiles }, { data: stores }, { count: menuCount }, { data: menuItems }] = await Promise.all([
     supabase
       .from("profiles")
       .select("id, email, full_name, role, is_active, created_at")
@@ -39,6 +41,7 @@ export async function getAdminData() {
       .select("id, owner_id, name, address, is_open")
       .order("updated_at", { ascending: false }),
     supabase.from("menu_items").select("id", { count: "exact", head: true }),
+    supabase.from("menu_items").select("id, store_id, name, stock, daily_stock, minimum_stock, stock_unit, track_stock"),
   ])
 
   const storesByOwner = new Map((stores ?? []).map((store) => [store.owner_id, store]))
@@ -50,6 +53,10 @@ export async function getAdminData() {
   return {
     sellers,
     stores: (stores ?? []) as AdminStore[],
+    stockItems: (menuItems ?? []).map((item) => ({
+      ...(item as Omit<AdminStockItem, "store_name">),
+      store_name: (stores ?? []).find((store) => store.id === item.store_id)?.name ?? "Warung tidak dikenal",
+    })) as AdminStockItem[],
     stats: {
       sellers: sellers.length,
       activeSellers: sellers.filter((seller) => seller.is_active).length,
