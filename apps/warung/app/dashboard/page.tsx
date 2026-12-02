@@ -17,7 +17,6 @@ export default async function DashboardPage() {
 
   const available = menu.filter(isMenuAvailable).length
   const lowStock = menu.filter(isStockLow).length
-  const cheapest = menu.length ? Math.min(...menu.map((item) => item.price)) : 0
 
   return (
     <>
@@ -55,7 +54,7 @@ export default async function DashboardPage() {
                   </div>
                   <div className="flex shrink-0 items-center gap-3">
                     <span className="text-sm font-bold text-[var(--orange)]">{formatRupiah(item.price)}</span>
-                    <span className={`h-2 w-2 rounded-full ${item.is_available ? "bg-[var(--green)]" : "bg-[var(--orange)]"}`} />
+                    <span className={`h-2 w-2 rounded-full ${isMenuAvailable(item) ? "bg-[var(--green)]" : "bg-[var(--orange)]"}`} />
                   </div>
                 </li>
               ))}

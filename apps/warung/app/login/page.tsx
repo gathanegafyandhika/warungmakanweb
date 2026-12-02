@@ -26,28 +26,28 @@ export default async function LoginPage({
   }
 
   return (
-    <main className="grid min-h-screen bg-[var(--paper)] lg:grid-cols-[1.05fr_.95fr]">
-      <section className="relative hidden overflow-hidden bg-[var(--green-deep)] p-12 text-white lg:flex lg:flex-col lg:justify-between">
-        <div className="absolute -bottom-40 -left-24 h-[30rem] w-[30rem] rounded-full border-[4rem] border-[var(--lime)]/10" />
-        <Link href="/" className="relative display text-2xl font-bold">
-          Rasa Nusa<span className="text-[var(--lime)]">.</span>
+    <main className="grid min-h-screen bg-[var(--paper)] lg:grid-cols-2">
+      <section className="relative hidden overflow-hidden bg-[var(--green)] p-12 text-white lg:flex lg:flex-col lg:justify-between">
+        <div className="pointer-events-none absolute -right-52 -top-32 size-[38rem] rounded-full border-[3.5rem] border-[#3540a9]" />
+        <div className="pointer-events-none absolute -bottom-32 -left-32 size-72 rounded-full bg-[var(--lime)]/15 blur-3xl" />
+        <Link href="/" className="relative z-10 display text-2xl">
+          Warung Makan<span className="text-[var(--lime)]">.</span>
         </Link>
-        <div className="relative max-w-md">
+        <div className="relative z-10 max-w-md">
           <p className="eyebrow text-[var(--lime)]">Ruang penjual & admin</p>
-          <h1 className="display mt-4 text-5xl font-bold leading-[1.02] tracking-tight">
+          <h1 className="display mt-4 text-6xl leading-[1.02]">
             Satu tempat untuk mengurus warungmu.
           </h1>
-          <p className="mt-6 leading-relaxed text-white/60">
-            Ubah menu, atur jam buka, dan perbarui lokasi. Admin juga bisa
-            mengelola akun penjual dari sini.
+          <p className="mt-6 max-w-sm leading-relaxed text-[var(--soft-blue)]">
+            Ubah menu, atur jam buka, dan perbarui lokasi. Admin juga bisa mengelola akun penjual dari sini.
           </p>
         </div>
-        <p className="relative text-xs text-white/40">
-          © {new Date().getFullYear()} Warung Rasa Nusa
+        <p className="relative z-10 text-xs text-[var(--soft-blue)]/70">
+          © {new Date().getFullYear()} Warung Makan
         </p>
       </section>
 
-      <section className="flex items-center justify-center px-5 py-12">
+      <section className="flex items-center justify-center px-5 py-12 sm:px-10">
         <div className="w-full max-w-sm">
           <Link
             href="/"
