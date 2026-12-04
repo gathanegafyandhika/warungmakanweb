@@ -179,7 +179,7 @@ CRON_SECRET=your-cron-secret
 NEXT_PUBLIC_SITE_URL=http://localhost:3001
 ```
 
-Untuk production Vercel, gunakan `apps/warung/.env.production.example` sebagai template. Nilai production dimasukkan melalui **Vercel → Project Settings → Environment Variables**, bukan di-commit ke GitHub.
+Untuk production Vercel, gunakan `apps/warung/.env.production.example` sebagai template. Isi `NEXT_PUBLIC_SITE_URL` dengan URL domain utama, misalnya `https://domain-anda.vercel.app`; konfigurasi `basePath` Next.js akan menangani prefix `/warung`. Nilai production dimasukkan melalui **Vercel → Project Settings → Environment Variables**, bukan di-commit ke GitHub.
 
 | Variabel | Wajib | Dipakai di | Keterangan |
 |---|---|---|---|
