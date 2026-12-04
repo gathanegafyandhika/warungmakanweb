@@ -1,9 +1,9 @@
-# Warung Makan Web
+# warungmakanbuuul
 
-Aplikasi Next.js untuk digitalisasi warung makan: halaman publik pelanggan, dashboard penjual, panel admin, dan manajemen stok harian.
+Aplikasi digitalisasi warung makan untuk pelanggan, penjual, dan admin. Website publik menampilkan menu, lokasi, kontak, serta ketersediaan stok; dashboard penjual dan panel admin membantu pengelolaan operasional harian.
 
 <p align="center">
-  <img src="./docs/screenshots/public-home.png" alt="Halaman publik Warung Makan" width="820" />
+  <img src="./docs/screenshots/public-home.png" alt="Halaman publik warungmakanbuuul" width="820" />
 </p>
 
 <p align="center">
@@ -20,7 +20,7 @@ Aplikasi Next.js untuk digitalisasi warung makan: halaman publik pelanggan, dash
 
 ## About
 
-**Warung Makan Web** adalah aplikasi operasional untuk membantu pemilik warung memperbarui informasi bisnis secara mandiri dan membantu admin memantau seluruh warung dari satu panel.
+**warungmakanbuuul** adalah aplikasi operasional untuk membantu pemilik warung memperbarui informasi bisnis secara mandiri dan membantu admin memantau seluruh warung dari satu panel.
 
 Project ini direkode dari prototype `index.html` menjadi aplikasi produksi berbasis Next.js App Router. Data toko, kategori, menu, akun, dan stok dikelola melalui Supabase.
 
@@ -310,9 +310,13 @@ Panduan instalasi lebih detail tersedia di [`apps/warung/README.md`](./apps/waru
 
 ## Repository information
 
+- Nama aplikasi: `warungmakanbuuul`
 - Repository: [github.com/gathanegafyandhika/warungmakanweb](https://github.com/gathanegafyandhika/warungmakanweb)
-- Aplikasi: `apps/warung`
-- Port lokal: `3001`
+- Deployment: [warungmakanweb-bkot.vercel.app](https://warungmakanweb-bkot.vercel.app)
+- Aplikasi publik Warung: `apps/warung`
+- Dashboard admin Web: `apps/web`
+- API: `apps/api`
+- Port lokal Warung: `3001`
 - License: MIT
 
 ## License
