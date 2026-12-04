@@ -72,7 +72,7 @@ export function AuthLayout({
   footer?: ReactNode
 }) {
   const settings = usePublicSettings()
-  const appName = settings.data?.appName ?? "Rekanara"
+  const appName = settings.data?.appName ?? "warungmakanbuuul"
   const logoUrl = settings.data?.logoUrl ?? null
   const loginNotice = settings.data?.loginNotice
   const supportEmail = settings.data?.supportEmail

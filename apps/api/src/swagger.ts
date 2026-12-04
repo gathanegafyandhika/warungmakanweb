@@ -2,7 +2,7 @@ import { DocumentBuilder } from "@nestjs/swagger"
 
 export function buildSwaggerConfig() {
   return new DocumentBuilder()
-    .setTitle("Rekanara API")
+    .setTitle("warungmakanbuuul API")
     .setDescription(
       "Admin starter API: auth, RBAC, users, settings, notifications, announcements, audit, storage and webhooks."
     )

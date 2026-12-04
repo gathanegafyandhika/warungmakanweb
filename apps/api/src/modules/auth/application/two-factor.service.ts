@@ -51,7 +51,7 @@ export class TwoFactorService {
       ...(setupRequired
         ? {
             manualKey: secret,
-            otpauthUrl: authenticator.keyuri(email, "Rekanara", secret),
+            otpauthUrl: authenticator.keyuri(email, "warungmakanbuuul", secret),
           }
         : {}),
     }
@@ -71,7 +71,7 @@ export class TwoFactorService {
     })
     return {
       manualKey: secret,
-      otpauthUrl: authenticator.keyuri(email, "Rekanara", secret),
+      otpauthUrl: authenticator.keyuri(email, "warungmakanbuuul", secret),
     }
   }
 
