@@ -102,7 +102,7 @@ Penjual dapat:
 - mengatur nama, tagline, jam buka, kontak, dan lokasi;
 - membuat, mengedit, menghapus, serta mengurutkan menu;
 - mengelola kategori;
-- mengunggah foto menu ke Supabase Storage;
+- mengunggah foto menu langsung ke Supabase Storage melalui signed upload URL, sehingga kompatibel dengan filesystem ephemeral Vercel;
 - mengatur ketersediaan manual untuk menu tanpa pelacakan stok;
 - mengelola stok harian per menu.
 

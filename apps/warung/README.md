@@ -73,6 +73,8 @@ Isi `.env.local` pada langkah [Environment variables](#7-environment-variables).
    - Membuat tabel `store`, `categories`, `menu_items`.
    - Mengaktifkan RLS.
    - Membuat bucket Storage `menu-images`.
+   - Membuat bucket publik dengan batas 2 MB dan format JPEG/PNG/WebP.
+   - Membatasi folder upload agar seller hanya dapat menulis ke folder store miliknya.
 4. Jalankan file `apps/warung/supabase/admin.sql`.
 5. Jalankan file `apps/warung/supabase/stock.sql` untuk mengaktifkan manajemen stok.
    - Membuat tabel `profiles`.
@@ -185,6 +187,8 @@ NEXT_PUBLIC_SITE_URL=http://localhost:3001
 | `CRON_SECRET` | Ya untuk reset otomatis | Server saja | Melindungi endpoint Vercel Cron |
 | `NEXT_PUBLIC_SITE_URL` | Tidak | Metadata | URL publik aplikasi |
 
+Upload foto tidak memakai filesystem Vercel. Server Action hanya membuat signed upload URL selama 2 jam setelah memeriksa sesi, kepemilikan store, tipe MIME, dan ukuran file; byte foto dikirim langsung dari browser ke Supabase Storage. `SUPABASE_SERVICE_ROLE_KEY` tidak diperlukan untuk upload dan tidak pernah dikirim ke browser.
+
 Tanpa `SUPABASE_SERVICE_ROLE_KEY`, panel admin tetap bisa dibuka, tetapi pembuatan akun penjual akan gagal dengan pesan konfigurasi.
 
 Tanpa dua variabel `NEXT_PUBLIC_SUPABASE_*`, halaman publik menampilkan data contoh dan halaman login menampilkan petunjuk setup.
@@ -201,7 +205,8 @@ Tanpa dua variabel `NEXT_PUBLIC_SUPABASE_*`, halaman publik menampilkan data con
    - `SUPABASE_SERVICE_ROLE_KEY`
    - `NEXT_PUBLIC_SITE_URL` = `https://<project>.vercel.app`
 6. Klik **Deploy**.
-7. Di Supabase **Authentication → URL Configuration**, tambahkan URL Vercel ke:
+7. Setelah deploy, lakukan upload dari `/dashboard/menu/baru` dan pastikan URL hasilnya memakai domain `*.supabase.co/storage/v1/object/public/menu-images/`.
+8. Di Supabase **Authentication → URL Configuration**, tambahkan URL Vercel ke:
    - **Site URL**
    - **Redirect URLs**
 
@@ -269,8 +274,11 @@ where email = 'email-admin@example.com';
 ### Foto menu gagal diunggah
 
 - Pastikan bucket `menu-images` sudah dibuat oleh `schema.sql`.
-- Ukuran maksimal 2 MB.
+- Jika schema pernah dijalankan sebelum perubahan upload, jalankan ulang blok bucket dan policy Storage pada bagian akhir `schema.sql`.
+- Pastikan user sudah login dan sudah memiliki row `public.store`; folder upload harus memakai UUID store milik user tersebut.
+- Ukuran maksimal 2 MB sebelum dan sesudah kompresi.
 - Format: JPEG, PNG, atau WebP.
+- Upload dikirim langsung ke Supabase Storage melalui signed upload URL, jadi tidak bergantung pada filesystem sementara Vercel.
 
 ### Port 3001 sudah dipakai
 

@@ -108,15 +108,39 @@ create policy "public read menu images" on storage.objects for select
 
 drop policy if exists "authenticated upload menu images" on storage.objects;
 create policy "authenticated upload menu images" on storage.objects for insert
-  to authenticated with check (bucket_id = 'menu-images');
+  to authenticated
+  with check (
+    bucket_id = 'menu-images'
+    and (storage.foldername(name))[1] in (
+      select s.id::text from public.store s where s.owner_id = auth.uid()
+    )
+  );
 
 drop policy if exists "authenticated update menu images" on storage.objects;
 create policy "authenticated update menu images" on storage.objects for update
-  to authenticated using (bucket_id = 'menu-images');
+  to authenticated
+  using (
+    bucket_id = 'menu-images'
+    and (storage.foldername(name))[1] in (
+      select s.id::text from public.store s where s.owner_id = auth.uid()
+    )
+  )
+  with check (
+    bucket_id = 'menu-images'
+    and (storage.foldername(name))[1] in (
+      select s.id::text from public.store s where s.owner_id = auth.uid()
+    )
+  );
 
 drop policy if exists "authenticated delete menu images" on storage.objects;
 create policy "authenticated delete menu images" on storage.objects for delete
-  to authenticated using (bucket_id = 'menu-images');
+  to authenticated
+  using (
+    bucket_id = 'menu-images'
+    and (storage.foldername(name))[1] in (
+      select s.id::text from public.store s where s.owner_id = auth.uid()
+    )
+  );
 
 -- Example seed (replace the email with the real Supabase Auth user UUID).
 -- insert into public.store (owner_id, name, tagline, address, latitude, longitude, whatsapp, opening_hours)
