@@ -5,18 +5,16 @@
       "root": "api",
       "framework": "nestjs",
       "installCommand": "cd ../.. && corepack pnpm install --frozen-lockfile",
-      "buildCommand": "pnpm run build"
+      "buildCommand": "pnpm exec prisma generate --schema prisma/schema.prisma && pnpm run build"
     },
     "warung": {
       "root": "warung",
       "framework": "nextjs",
-      "installCommand": "cd ../.. && corepack pnpm install --frozen-lockfile",
       "buildCommand": "pnpm run build"
     },
     "web": {
       "root": "web",
       "framework": "vite",
-      "installCommand": "cd ../.. && corepack pnpm install --frozen-lockfile",
       "buildCommand": "pnpm run build",
       "outputDirectory": "dist"
     }
