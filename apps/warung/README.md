@@ -169,7 +169,7 @@ Atau lewat Supabase:
 
 ## 7. Environment variables
 
-Buat `apps/warung/.env.local`:
+Untuk lokal, buat `apps/warung/.env.local`:
 
 ```env
 NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
@@ -178,6 +178,8 @@ SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
 CRON_SECRET=your-cron-secret
 NEXT_PUBLIC_SITE_URL=http://localhost:3001
 ```
+
+Untuk production Vercel, gunakan `apps/warung/.env.production.example` sebagai template. Nilai production dimasukkan melalui **Vercel → Project Settings → Environment Variables**, bukan di-commit ke GitHub.
 
 | Variabel | Wajib | Dipakai di | Keterangan |
 |---|---|---|---|
