@@ -5,19 +5,16 @@ import L from "leaflet"
 import "leaflet/dist/leaflet.css"
 import type { Store } from "@/lib/types"
 
-const markerIcon = new L.Icon({
-  iconUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png",
-  iconRetinaUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png",
-  shadowUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
-  iconSize: [25, 41],
-  iconAnchor: [12, 41],
-  popupAnchor: [1, -34],
-  shadowSize: [41, 41],
+const markerIcon = L.divIcon({
+  className: "busul-map-marker",
+  html: '<span class="busul-map-marker__dot"></span>',
+  iconSize: [28, 28],
+  iconAnchor: [14, 14],
 })
 
 export default function MapViewInner({ store, compact }: { store: Store; compact?: boolean }) {
   return (
-    <div className={compact ? "h-64 overflow-hidden rounded-[1.35rem]" : "h-[25rem] overflow-hidden rounded-[1.75rem]"}>
+    <div className={`busul-map ${compact ? "h-64 overflow-hidden rounded-[1.35rem]" : "h-[25rem] overflow-hidden rounded-[1.75rem]"}`}>
       <MapContainer
         center={[store.latitude, store.longitude]}
         zoom={16}

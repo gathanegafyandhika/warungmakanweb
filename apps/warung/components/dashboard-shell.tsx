@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Boxes, LayoutDashboard, LogOut, MapPin, Menu, Settings2, Store, Tags, X } from "lucide-react"
+import { LayoutDashboard, LogOut, MapPin, Menu, Settings2, Store, Tags, X } from "lucide-react"
 import { useState } from "react"
 import { signOut } from "@/app/actions/auth"
 import type { Store as StoreType } from "@/lib/types"
@@ -13,7 +13,6 @@ const navigation = [
   { href: "/dashboard/profil", label: "Profil toko", icon: Store },
   { href: "/dashboard/lokasi", label: "Lokasi", icon: MapPin },
   { href: "/dashboard/menu", label: "Menu", icon: Menu },
-  { href: "/dashboard/stok", label: "Stok harian", icon: Boxes },
   { href: "/dashboard/kategori", label: "Kategori", icon: Tags },
 ]
 
@@ -25,12 +24,12 @@ export function DashboardShell({ children, store, email }: { children: React.Rea
     <div className="seller-app">
       <aside className="seller-sidebar" data-open={open}>
         <div className="flex items-center justify-between px-2">
-          <Link href="/" className="seller-brand">warungmakanbusul<span className="text-[var(--lime)]">.</span></Link>
+          <Link href="/" className="seller-brand">Bu'Sul<span className="text-[var(--lime)]">.</span></Link>
           <button onClick={() => setOpen(false)} className="rounded-lg p-2 text-white/60 hover:bg-white/10 lg:hidden" aria-label="Tutup menu"><X className="size-5" /></button>
         </div>
         <div className="seller-who mt-8 p-4">
           <p className="eyebrow text-[var(--lime)]">Toko aktif</p>
-          <p className="mt-2 truncate text-sm font-bold">{store?.name ?? "Profil belum ada"}</p>
+          <p className="mt-2 truncate text-sm font-bold">Bu'Sul</p>
           <p className="mt-1 truncate text-xs text-white/55">{email}</p>
         </div>
         <nav className="mt-6 flex-1 space-y-1">

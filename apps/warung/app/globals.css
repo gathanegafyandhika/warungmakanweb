@@ -110,6 +110,12 @@ button, a, input { -webkit-tap-highlight-color: transparent; }
   .seller-sidebar { position: fixed; inset: 0 auto 0 0; z-index: 30; display: flex; width: 230px; flex-direction: column; padding: 24px 16px; transform: translateX(-100%); transition: transform .2s ease; }
   .seller-sidebar[data-open="true"] { transform: translateX(0); }
 }
+.busul-map .leaflet-tile-pane { filter: saturate(.72) contrast(.94) brightness(1.08); }
+.busul-map .leaflet-control-zoom { border: 0; box-shadow: 0 5px 14px rgba(24,29,90,.18); }
+.busul-map .leaflet-control-zoom a { color: var(--green); border: 0; font-weight: 800; }
+.busul-map-marker { background: transparent; border: 0; }
+.busul-map-marker__dot { display: block; width: 28px; height: 28px; border: 4px solid #fff; border-radius: 999px; background: var(--orange); box-shadow: 0 4px 12px rgba(24,29,90,.35), 0 0 0 8px rgba(200,50,30,.18); }
+
 @media (max-width: 640px) {
   .seller-main { padding: 24px 18px 52px; }
   .seller-form-panel { padding: 1rem; }

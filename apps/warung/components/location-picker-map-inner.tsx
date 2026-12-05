@@ -5,14 +5,11 @@ import L from "leaflet"
 import { MapContainer, Marker, TileLayer, useMap, useMapEvents } from "react-leaflet"
 import "leaflet/dist/leaflet.css"
 
-const pinIcon = new L.Icon({
-  iconUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png",
-  iconRetinaUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png",
-  shadowUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
-  iconSize: [25, 41],
-  iconAnchor: [12, 41],
-  popupAnchor: [1, -34],
-  shadowSize: [41, 41],
+const pinIcon = L.divIcon({
+  className: "busul-map-marker",
+  html: '<span class="busul-map-marker__dot"></span>',
+  iconSize: [28, 28],
+  iconAnchor: [14, 14],
 })
 
 function ClickToMove({ onChange }: { onChange: (lat: number, lng: number) => void }) {
@@ -63,7 +60,7 @@ export default function LocationPickerMapInner({
   )
 
   return (
-    <div className="h-[26rem] overflow-hidden rounded-[1.5rem] border border-[var(--line)]">
+    <div className="busul-map h-[26rem] overflow-hidden rounded-[1.5rem] border border-[var(--line)]">
       <MapContainer
         center={position}
         zoom={16}

@@ -29,8 +29,8 @@ export async function changeStock(input: z.input<typeof stockInput>): Promise<Ac
   revalidatePath("/")
   revalidatePath("/dashboard")
   revalidatePath("/dashboard/menu")
-  revalidatePath("/dashboard/stok")
-  revalidatePath("/admin/stok")
+  revalidatePath("/dashboard")
+  revalidatePath("/dashboard/menu")
   return { ok: true, message: "Stok berhasil diperbarui." }
 }
 
