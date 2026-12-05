@@ -12,16 +12,15 @@
       "framework": "nextjs",
       "installCommand": "pnpm install --frozen-lockfile",
       "buildCommand": "pnpm run build"
-    },
-    "web": {
-      "root": "apps/web",
-      "framework": "vite",
-      "installCommand": "pnpm install --frozen-lockfile",
-      "buildCommand": "pnpm run build",
-      "outputDirectory": "dist"
     }
   },
   "rewrites": [
+    {
+      "source": "/api/cron/daily-stock-reset",
+      "destination": {
+        "service": "warung"
+      }
+    },
     {
       "source": "/api",
       "destination": {
@@ -35,27 +34,15 @@
       }
     },
     {
-      "source": "/warung",
-      "destination": {
-        "service": "warung"
-      }
-    },
-    {
-      "source": "/warung/(.*)",
-      "destination": {
-        "service": "warung"
-      }
-    },
-    {
       "source": "/(.*)",
       "destination": {
-        "service": "web"
+        "service": "warung"
       }
     }
   ],
   "crons": [
     {
-      "path": "/warung/api/cron/daily-stock-reset",
+      "path": "/api/cron/daily-stock-reset",
       "schedule": "30 22 * * *"
     }
   ]

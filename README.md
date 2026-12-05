@@ -283,17 +283,27 @@ corepack pnpm --filter warung build
 
 ## Deploy ke Vercel
 
+Project menggunakan Vercel Services dari konfigurasi root `vercel.json`.
+Website Warung menjadi halaman utama pada `/`, sedangkan API tetap tersedia di `/api/*`.
+Dashboard admin Web terpisah tidak ditampilkan pada root production; login penjual tersedia di `/login`.
+
 1. Import repository ke Vercel.
-2. Set **Root Directory** ke `apps/warung`.
+2. Gunakan **Root Directory** repository, bukan `apps/warung`.
 3. Tambahkan environment variables berikut untuk Production dan Preview:
    - `NEXT_PUBLIC_SUPABASE_URL`
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
    - `SUPABASE_SERVICE_ROLE_KEY`
    - `CRON_SECRET`
-   - `NEXT_PUBLIC_SITE_URL`
+   - `NEXT_PUBLIC_SITE_URL=https://warungmakanbuuul.vercel.app`
 4. Deploy project.
 5. Tambahkan URL Vercel ke Supabase Auth URL Configuration.
 6. Pastikan `stock.sql` sudah dijalankan agar halaman stok aktif.
+
+URL production:
+
+```text
+https://warungmakanbuuul.vercel.app
+```
 
 Panduan instalasi lebih detail tersedia di [`apps/warung/README.md`](./apps/warung/README.md).
 
@@ -312,9 +322,9 @@ Panduan instalasi lebih detail tersedia di [`apps/warung/README.md`](./apps/waru
 
 - Nama aplikasi: `warungmakanbuuul`
 - Repository: [github.com/gathanegafyandhika/warungmakanweb](https://github.com/gathanegafyandhika/warungmakanweb)
-- Deployment: [warungmakanweb-bkot.vercel.app](https://warungmakanweb-bkot.vercel.app)
-- Aplikasi publik Warung: `apps/warung`
-- Dashboard admin Web: `apps/web`
+- Deployment: [warungmakanbuuul.vercel.app](https://warungmakanbuuul.vercel.app)
+- Aplikasi publik Warung: `apps/warung` (root production `/`)
+- Login penjual: `/login`
 - API: `apps/api`
 - Port lokal Warung: `3001`
 - License: MIT
