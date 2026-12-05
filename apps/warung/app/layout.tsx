@@ -4,13 +4,13 @@ import "./globals.css"
 
 export const metadata: Metadata = {
   title: {
-    default: "warungmakanbuuul · Masakan Rumahan Malang",
-    template: "%s · warungmakanbuuul",
+    default: "warungmakanbusul · Masakan Rumahan Malang",
+    template: "%s · warungmakanbusul",
   },
   description:
     "Menu, lokasi, dan informasi warung makan rumahan di Kota Malang.",
   openGraph: {
-    title: "warungmakanbuuul",
+    title: "warungmakanbusul",
     description: "Masakan rumahan, rasa yang selalu dirindukan.",
     type: "website",
     locale: "id_ID",

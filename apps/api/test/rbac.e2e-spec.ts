@@ -1348,7 +1348,7 @@ describe("auth + RBAC (e2e)", async () => {
       .get("/api/v1/settings/public")
       .expect(200)
     expect(publicInitial.body.data).toEqual({
-      appName: "warungmakanbuuul",
+      appName: "warungmakanbusul",
       tagline: null,
       logoUrl: null,
       bannerUrl: null,
@@ -1396,7 +1396,7 @@ describe("auth + RBAC (e2e)", async () => {
     const { token } = await login("admin@test.local")
     const auth = { Authorization: `Bearer ${token}` }
     const initial = await http().get("/api/v1/settings").set(auth).expect(200)
-    expect(initial.body.data.appName).toBe("warungmakanbuuul")
+    expect(initial.body.data.appName).toBe("warungmakanbusul")
     await http()
       .put("/api/v1/settings")
       .set(auth)

@@ -1,9 +1,9 @@
-# warungmakanbuuul
+# warungmakanbusul
 
 Aplikasi digitalisasi warung makan untuk pelanggan, penjual, dan admin. Website publik menampilkan menu, lokasi, kontak, serta ketersediaan stok; dashboard penjual dan panel admin membantu pengelolaan operasional harian.
 
 <p align="center">
-  <img src="./docs/screenshots/public-home.png" alt="Halaman publik warungmakanbuuul" width="820" />
+  <img src="./docs/screenshots/public-home.png" alt="Halaman publik warungmakanbusul" width="820" />
 </p>
 
 <p align="center">
@@ -20,7 +20,7 @@ Aplikasi digitalisasi warung makan untuk pelanggan, penjual, dan admin. Website 
 
 ## About
 
-**warungmakanbuuul** adalah aplikasi operasional untuk membantu pemilik warung memperbarui informasi bisnis secara mandiri dan membantu admin memantau seluruh warung dari satu panel.
+**warungmakanbusul** adalah aplikasi operasional untuk membantu pemilik warung memperbarui informasi bisnis secara mandiri dan membantu admin memantau seluruh warung dari satu panel.
 
 Project ini direkode dari prototype `index.html` menjadi aplikasi produksi berbasis Next.js App Router. Data toko, kategori, menu, akun, dan stok dikelola melalui Supabase.
 
@@ -320,9 +320,9 @@ Panduan instalasi lebih detail tersedia di [`apps/warung/README.md`](./apps/waru
 
 ## Repository information
 
-- Nama aplikasi: `warungmakanbuuul`
+- Nama aplikasi: `warungmakanbusul`
 - Repository: [github.com/gathanegafyandhika/warungmakanweb](https://github.com/gathanegafyandhika/warungmakanweb)
-- Deployment: [warungmakanbuuul.vercel.app](https://warungmakanbusul.vercel.app)
+- Deployment: [warungmakanbusul.vercel.app](https://warungmakanbusul.vercel.app)
 - Aplikasi publik Warung: `apps/warung` (root production `/`)
 - Login penjual: `/login`
 - API: `apps/api`

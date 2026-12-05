@@ -96,7 +96,7 @@ const administration: Guarded[] = [
 export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
   const { can } = useAuth()
   const settings = usePublicSettings()
-  const appName = settings.data?.appName ?? "warungmakanbuuul"
+  const appName = settings.data?.appName ?? "warungmakanbusul"
   const logoUrl = settings.data?.logoUrl ?? null
   const visible = (items: Guarded[]) =>
     items.filter((i) => !i.permission || can(...i.permission))
