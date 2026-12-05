@@ -28,14 +28,14 @@ export async function createStore(): Promise<ActionResult> {
 
   const { error } = await supabase.from("store").insert({
     owner_id: user.id,
-    name: "Warung Baru",
-    tagline: "Masakan rumahan yang hangat.",
-    address: "Lengkapi alamat toko kamu",
-    latitude: -7.9839,
-    longitude: 112.6214,
-    whatsapp: null,
-    instagram: null,
-    opening_hours: "Setiap hari · 07.00–20.00",
+    name: "Warung Nasi Bu\u2019Sul",
+    tagline: "Masakan rumahan, rasa yang selalu dirindukan.",
+    address: "Jl. Sumbersari Gg. II, Sumbersari, Kec. Lowokwaru, Kota Malang, Jawa Timur 65145",
+    latitude: -7.9771,
+    longitude: 112.6341,
+    whatsapp: "0821-3109-2076",
+    instagram: "@warungnasibusul",
+    opening_hours: "Senin\u2013Sabtu \u00b7 06.00\u201315.00",
     is_open: true,
   })
 

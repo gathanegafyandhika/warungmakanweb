@@ -72,14 +72,14 @@ export type Store = {
 export const demoStore: Store = {
   id: "demo-store",
   owner_id: "demo-owner",
-  name: "Warung Rasa Nusa",
+  name: "Warung Nasi Bu\u2019Sul",
   tagline: "Masakan rumahan, rasa yang selalu dirindukan.",
-  address: "Jl. Ijen No. 18, Klojen, Kota Malang",
+  address: "Jl. Sumbersari Gg. II, Sumbersari, Kec. Lowokwaru, Kota Malang, Jawa Timur 65145",
   latitude: -7.9771,
   longitude: 112.6341,
-  whatsapp: "6281234567890",
-  instagram: "warungrasanusa",
-  opening_hours: "Senin–Sabtu · 07.00–20.00",
+  whatsapp: "0821-3109-2076",
+  instagram: "@warungnasibusul",
+  opening_hours: "Senin\u2013Sabtu \u00b7 06.00\u201315.00",
   is_open: true,
 }
 

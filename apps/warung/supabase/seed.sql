@@ -23,14 +23,14 @@ begin
   )
   values (
     owner,
-    'Warung Rasa Nusa',
+    'Warung Nasi Bu’Sul',
     'Masakan rumahan, rasa yang selalu dirindukan.',
-    'Jl. Ijen No. 18, Klojen, Kota Malang',
+    'Jl. Sumbersari Gg. II, Sumbersari, Kec. Lowokwaru, Kota Malang, Jawa Timur 65145',
     -7.9771,
     112.6341,
-    '6281234567890',
-    'warungrasanusa',
-    'Senin–Sabtu · 07.00–20.00',
+    '0821-3109-2076',
+    '@warungnasibusul',
+    'Senin–Sabtu · 06.00–15.00',
     true
   )
   on conflict (owner_id) do nothing;
