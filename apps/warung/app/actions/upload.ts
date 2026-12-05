@@ -1,6 +1,8 @@
 "use server"
 
 import { requireOwner } from "@/lib/guard"
+import { requireAdmin } from "@/lib/admin"
+import type { SupabaseClient } from "@supabase/supabase-js"
 
 const MAX_BYTES = 2 * 1024 * 1024
 const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp"])
@@ -54,19 +56,27 @@ export async function createMenuImageUpload(
   }
 
   const owner = await requireOwner()
+  let client: SupabaseClient
+  let authorizedStoreId = ""
   if ("error" in owner) {
-    return { ok: false, message: owner.error ?? "Profil toko belum dibuat." }
+    const admin = await requireAdmin()
+    if ("error" in admin) return { ok: false, message: admin.error ?? "Akses ditolak." }
+    client = admin.supabase
+    const { data: store } = await client.from("store").select("id").eq("id", storeId).maybeSingle()
+    if (!store) return { ok: false, message: "Warung tidak ditemukan." }
+    authorizedStoreId = store.id
+  } else {
+    client = owner.supabase
+    authorizedStoreId = owner.storeId
   }
 
-  // The store id is supplied by the browser, so never rely on it for
-  // authorization. requireOwner() resolves the store owned by the session.
-  if (storeId !== owner.storeId) {
+  if (storeId !== authorizedStoreId) {
     return { ok: false, message: "Kamu tidak memiliki akses ke toko ini." }
   }
 
   const extension = contentType === "image/jpeg" ? "jpg" : contentType.slice(6)
-  const path = `${owner.storeId}/${crypto.randomUUID()}.${extension}`
-  const { data, error } = await owner.supabase.storage
+  const path = `${authorizedStoreId}/${crypto.randomUUID()}.${extension}`
+  const { data, error } = await client.storage
     .from("menu-images")
     .createSignedUploadUrl(path, { upsert: false })
 
@@ -106,16 +116,24 @@ export async function verifyMenuImageUpload(
   }
 
   const owner = await requireOwner()
+  let client: SupabaseClient
+  let authorizedStoreId = ""
   if ("error" in owner) {
-    return { ok: false, message: owner.error ?? "Profil toko belum dibuat." }
+    const admin = await requireAdmin()
+    if ("error" in admin) return { ok: false, message: admin.error ?? "Akses ditolak." }
+    client = admin.supabase
+    authorizedStoreId = storeId
+  } else {
+    client = owner.supabase
+    authorizedStoreId = owner.storeId
   }
-  if (storeId !== owner.storeId) {
+  if (storeId !== authorizedStoreId) {
     return { ok: false, message: "Kamu tidak memiliki akses ke toko ini." }
   }
 
   // Read the object back through the authenticated server client. This keeps
   // MIME/signature validation server-side even though the bytes bypass Vercel.
-  const { data: file, error } = await owner.supabase.storage
+  const { data: file, error } = await client.storage
     .from("menu-images")
     .download(path)
   const signature = file
@@ -129,11 +147,11 @@ export async function verifyMenuImageUpload(
     matchesImageSignature(signature, contentType)
 
   if (!valid) {
-    await owner.supabase.storage.from("menu-images").remove([path])
+    await client.storage.from("menu-images").remove([path])
     return { ok: false, message: "File foto tidak valid." }
   }
 
-  const { data: publicUrl } = owner.supabase.storage
+  const { data: publicUrl } = client.storage
     .from("menu-images")
     .getPublicUrl(path)
   return { ok: true, publicUrl: publicUrl.publicUrl }

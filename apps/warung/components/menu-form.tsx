@@ -7,6 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { Loader2, Save } from "lucide-react"
 import { toast } from "sonner"
 import { saveMenu } from "@/app/actions/menu"
+import type { ActionResult } from "@/lib/guard"
 import { ImageUploader } from "@/components/image-uploader"
 import type { Category, MenuItem } from "@/lib/types"
 import { menuSchema, type MenuInput } from "@/lib/validators"
@@ -15,10 +16,12 @@ export function MenuForm({
   item,
   categories,
   storeId,
+  onSave,
 }: {
   item?: MenuItem
   categories: Category[]
   storeId: string
+  onSave?: (values: MenuInput) => Promise<ActionResult>
 }) {
   const [pending, start] = useTransition()
   const router = useRouter()
@@ -49,7 +52,7 @@ export function MenuForm({
 
   function onSubmit(values: MenuInput) {
     start(async () => {
-      const result = await saveMenu(values)
+      const result = await (onSave ? onSave(values) : saveMenu(values))
       if (result.ok) {
         toast.success(result.message)
         router.push("/dashboard/menu")

@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache"
 import { createServiceRoleClient, requireAdmin } from "@/lib/admin"
 import { blankToNull, firstIssue, type ActionResult } from "@/lib/guard"
-import { sellerSchema, storeSchema, type SellerInput, type StoreInput } from "@/lib/validators"
+import { menuSchema, sellerSchema, storeSchema, type MenuInput, type SellerInput, type StoreInput } from "@/lib/validators"
 
 function adminError(result: { error?: string }) {
   return { ok: false, message: result.error ?? "Akses admin diperlukan." } satisfies ActionResult
@@ -95,6 +95,52 @@ export async function saveAdminStore(storeId: string, input: StoreInput): Promis
   revalidatePath("/admin")
   revalidatePath("/")
   return { ok: true, message: "Data warung berhasil diperbarui." }
+}
+
+export async function saveAdminMenu(storeId: string, input: MenuInput): Promise<ActionResult> {
+  const parsed = menuSchema.safeParse(input)
+  if (!parsed.success) return { ok: false, message: firstIssue(parsed.error) }
+
+  const admin = await requireAdmin()
+  if ("error" in admin) return adminError(admin)
+
+  const payload = {
+    name: parsed.data.name,
+    description: blankToNull(parsed.data.description),
+    price: parsed.data.price,
+    category_id: blankToNull(parsed.data.category_id ?? ""),
+    image_url: blankToNull(parsed.data.image_url ?? ""),
+    is_available: parsed.data.is_available,
+    track_stock: parsed.data.track_stock ?? false,
+    stock: parsed.data.stock ?? 0,
+    daily_stock: parsed.data.daily_stock ?? 0,
+    minimum_stock: parsed.data.minimum_stock ?? 3,
+    stock_unit: parsed.data.stock_unit ?? "porsi",
+    sort_order: parsed.data.sort_order,
+  }
+
+  const query = parsed.data.id
+    ? admin.supabase.from("menu_items").update(payload).eq("id", parsed.data.id).eq("store_id", storeId)
+    : admin.supabase.from("menu_items").insert({ ...payload, store_id: storeId })
+  const { error } = await query
+  if (error) return { ok: false, message: `Gagal menyimpan menu: ${error.message}` }
+
+  revalidatePath("/admin")
+  revalidatePath("/admin/warung")
+  revalidatePath(`/admin/warung/${storeId}`)
+  revalidatePath("/")
+  return { ok: true, message: parsed.data.id ? "Menu berhasil diperbarui." : "Menu berhasil ditambahkan." }
+}
+
+export async function deleteAdminMenu(storeId: string, menuId: string): Promise<ActionResult> {
+  const admin = await requireAdmin()
+  if ("error" in admin) return adminError(admin)
+  const { error } = await admin.supabase.from("menu_items").delete().eq("id", menuId).eq("store_id", storeId)
+  if (error) return { ok: false, message: `Gagal menghapus menu: ${error.message}` }
+  revalidatePath("/admin")
+  revalidatePath(`/admin/warung/${storeId}`)
+  revalidatePath("/")
+  return { ok: true, message: "Menu berhasil dihapus." }
 }
 
 export async function deleteAdminStore(storeId: string): Promise<ActionResult> {

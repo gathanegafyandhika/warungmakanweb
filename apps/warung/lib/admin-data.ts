@@ -1,11 +1,23 @@
 import { requireAdmin } from "@/lib/admin"
-import type { MenuItem, Store, UserProfile } from "@/lib/types"
+import type { Category, MenuItem, Store, UserProfile } from "@/lib/types"
 
 export type AdminSeller = UserProfile & {
   store: Pick<Store, "id" | "name" | "is_open" | "address"> | null
 }
 
 export type AdminStore = Pick<Store, "id" | "owner_id" | "name" | "address" | "is_open">
+
+export async function getAdminStoreMenu(storeId: string) {
+  const admin = await requireAdmin()
+  if ("error" in admin) return null
+  const [{ data: store }, { data: categories }, { data: menu }] = await Promise.all([
+    admin.supabase.from("store").select("*").eq("id", storeId).maybeSingle(),
+    admin.supabase.from("categories").select("id, name, sort_order").eq("store_id", storeId).order("sort_order"),
+    admin.supabase.from("menu_items").select("id, store_id, category_id, name, description, price, image_url, is_available, track_stock, stock, daily_stock, minimum_stock, stock_unit, sort_order").eq("store_id", storeId).order("sort_order"),
+  ])
+  if (!store) return null
+  return { store: store as Store, categories: (categories ?? []) as Category[], menu: (menu ?? []) as MenuItem[] }
+}
 
 export type AdminStockItem = Pick<MenuItem, "id" | "store_id" | "name" | "stock" | "daily_stock" | "minimum_stock" | "stock_unit" | "track_stock"> & { store_name: string }
 
