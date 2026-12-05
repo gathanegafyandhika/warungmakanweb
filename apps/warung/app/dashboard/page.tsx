@@ -31,7 +31,7 @@ export default async function DashboardPage() {
       </section>
       <section className="space-y-4">
         <div className="seller-navy-panel"><p className="seller-eyebrow">Status toko</p><p className="display mt-2 text-3xl">{store.is_open ? "Sedang buka" : "Sedang tutup"}</p><p className="mt-2 text-sm text-white/70">{store.opening_hours}</p><Link href="/dashboard/profil" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[var(--lime)]">Ubah status <ArrowRight className="size-4" /></Link></div>
-        <div className="seller-panel p-5"><p className="seller-eyebrow">Lokasi</p><p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">{store.address}</p><Link href="/dashboard/lokasi" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[var(--green)]">Atur titik peta <ArrowRight className="size-4" /></Link></div>
+        <div className="seller-panel p-5"><p className="seller-eyebrow">Lokasi</p><p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">{store.address}</p><p className="mt-2 text-xs font-semibold text-[var(--green)]">{store.latitude.toFixed(6)}, {store.longitude.toFixed(6)}</p><Link href="/dashboard/lokasi" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[var(--green)]">Atur titik peta <ArrowRight className="size-4" /></Link></div>
       </section>
     </div>
   </>

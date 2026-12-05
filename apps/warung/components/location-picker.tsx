@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useTransition } from "react"
+import Link from "next/link"
 import { toast } from "sonner"
 import { LocateFixed, Loader2, Save } from "lucide-react"
 import { saveStore } from "@/app/actions/store"
@@ -51,8 +52,9 @@ export function LocationPicker({ store }: { store: Store }) {
   }
 
   return (
-    <div className="seller-panel grid gap-6 p-5 lg:grid-cols-[.68fr_1.32fr] lg:p-6">
-      <div className="space-y-5">
+    <div className="space-y-4">
+      <div className="seller-panel grid gap-6 p-5 lg:grid-cols-[.68fr_1.32fr] lg:p-6">
+        <div className="space-y-5">
         <div>
           <label htmlFor="latitude" className="mb-2 block text-sm font-semibold">
             Latitude
@@ -99,15 +101,20 @@ export function LocationPicker({ store }: { store: Store }) {
           Klik peta atau geser marker untuk memindahkan titik. Angka latitude dan
           longitude ikut berubah otomatis.
         </p>
-      </div>
-      <LocationPickerMap
-        latitude={latitude}
+        </div>
+        <LocationPickerMap
+          latitude={latitude}
         longitude={longitude}
-        onChange={(lat, lng) => {
-          setLatitude(Number(lat.toFixed(6)))
-          setLongitude(Number(lng.toFixed(6)))
-        }}
-      />
+          onChange={(lat, lng) => {
+            setLatitude(Number(lat.toFixed(6)))
+            setLongitude(Number(lng.toFixed(6)))
+          }}
+        />
+      </div>
+      <div className="seller-panel flex flex-wrap items-center justify-between gap-3 p-4 text-sm">
+        <div><p className="font-bold">Titik saat ini</p><p className="mt-1 text-xs text-[var(--muted)]">{latitude.toFixed(6)}, {longitude.toFixed(6)}</p></div>
+        <Link href={`https://www.google.com/maps?q=${latitude},${longitude}`} target="_blank" rel="noreferrer" className="seller-btn seller-btn-outline">Cek di Google Maps</Link>
+      </div>
     </div>
   )
 }
