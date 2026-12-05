@@ -4,7 +4,7 @@ import { useState, useTransition } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { toast } from "sonner"
-import { Loader2, Pencil, Plus, Trash2, TriangleAlert } from "lucide-react"
+import { Loader2, Plus, Trash2, TriangleAlert } from "lucide-react"
 import { deleteMenu, saveMenu } from "@/app/actions/menu"
 import { formatRupiah } from "@/lib/format"
 import { isMenuAvailable, isStockLow, type Category, type MenuItem } from "@/lib/types"
@@ -66,29 +66,18 @@ export function MenuList({ menu, categories }: { menu: MenuItem[]; categories: C
 
   return (
     <>
-      <div className="overflow-hidden rounded-2xl border border-[var(--line)] bg-white">
-        <ul className="divide-y divide-[var(--line)]">
+      <div className="seller-panel seller-mobile-scroll overflow-hidden">
+        <table className="seller-table min-w-[760px]"><thead><tr><th>MENU</th><th>KATEGORI</th><th>HARGA</th><th>STATUS</th><th></th></tr></thead><tbody>
           {menu.map((item) => (
-            <li key={item.id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:gap-5">
-              <div className="size-16 shrink-0 overflow-hidden rounded-xl bg-[var(--cream)]">
-                {item.image_url ? <img src={item.image_url} alt={item.name} className="h-full w-full object-cover" /> : null}
-              </div>
-              <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <p className="font-bold">{item.name}</p>
-                  <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${isMenuAvailable(item) ? "bg-[var(--lime)]/35 text-[var(--green-deep)]" : "bg-[var(--orange)]/15 text-[var(--orange)]"}`}>{isMenuAvailable(item) ? "Tersedia" : "Habis"}</span>{isStockLow(item) && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-700">Stok menipis</span>}
-                </div>
-                <p className="mt-1 truncate text-xs text-[var(--muted)]">{categories.find((c) => c.id === item.category_id)?.name ?? "Tanpa kategori"} · urutan {item.sort_order}</p>
-              </div>
-              <div className="flex items-center gap-2 sm:shrink-0">
-                <span className="mr-auto text-sm font-bold text-[var(--orange)] sm:mr-2">{formatRupiah(item.price)}</span>
-                <button onClick={() => toggle(item)} disabled={pending} className="rounded-lg border border-[var(--line)] px-3 py-2 text-xs font-bold transition hover:bg-[var(--cream)] disabled:opacity-50">{isMenuAvailable(item) ? "Tandai habis" : "Tandai tersedia"}</button>
-                <Link href={`/dashboard/menu/${item.id}`} className="rounded-lg p-2 text-[var(--muted)] transition hover:bg-[var(--cream)] hover:text-[var(--green)]" aria-label={`Ubah ${item.name}`}><Pencil className="size-4" /></Link>
-                <button onClick={() => setDeleting(item)} className="rounded-lg p-2 text-[var(--muted)] transition hover:bg-red-50 hover:text-red-600" aria-label={`Hapus ${item.name}`}><Trash2 className="size-4" /></button>
-              </div>
-            </li>
+            <tr key={item.id}>
+              <td><div className="flex items-center gap-3"><div className="size-12 shrink-0 overflow-hidden rounded-xl bg-[var(--cream)]">{item.image_url ? <img src={item.image_url} alt={item.name} className="h-full w-full object-cover" /> : null}</div><div><b>{item.name}</b>{isStockLow(item) && <small className="block text-amber-700">Stok menipis</small>}</div></div></td>
+              <td>{categories.find((c) => c.id === item.category_id)?.name ?? "Tanpa kategori"}</td>
+              <td className="font-bold text-[var(--green)]">{formatRupiah(item.price)}</td>
+              <td><button onClick={() => toggle(item)} disabled={pending} className={`inline-flex items-center gap-2 bg-transparent text-xs font-semibold ${isMenuAvailable(item) ? "" : "text-[var(--orange)]"}`}><span className={`size-2 rounded-full ${isMenuAvailable(item) ? "bg-[var(--green)]" : "bg-[var(--orange)]"}`} />{isMenuAvailable(item) ? "Tersedia" : "Habis"}</button></td>
+              <td className="text-right"><div className="flex justify-end gap-1"><Link href={`/dashboard/menu/${item.id}`} className="rounded-lg px-2 py-1 text-xs font-bold text-[var(--green)] hover:bg-[var(--cream)]">Ubah</Link><button onClick={() => setDeleting(item)} className="rounded-lg px-2 py-1 text-xs font-bold text-red-600 hover:bg-red-50">Hapus</button></div></td>
+            </tr>
           ))}
-        </ul>
+        </tbody></table>
       </div>
 
       {deleting && (

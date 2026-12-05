@@ -55,12 +55,12 @@ export function CategoryManager({ categories }: { categories: Category[] }) {
 
   return (
     <>
-      <div className="mb-6 flex flex-col gap-3 rounded-2xl border border-[var(--line)] bg-white p-4 sm:flex-row">
-        <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Nama kategori baru" className="w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] px-4 py-3 text-sm outline-none focus:border-[var(--green)]" />
+      <div className="seller-panel mb-6 flex flex-col gap-3 p-4 sm:flex-row">
+        <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Nama kategori baru" className="seller-input w-full text-sm" />
         <button onClick={create} disabled={pending} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[var(--green)] px-5 py-3 text-sm font-bold text-white transition hover:bg-[var(--green-deep)] disabled:opacity-60">{pending ? <Loader2 className="size-4 animate-spin" /> : <Plus className="size-4" />} Tambah</button>
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-[var(--line)] bg-white">
+      <div className="seller-panel seller-mobile-scroll overflow-hidden">
         {categories.length === 0 ? <p className="p-10 text-center text-sm text-[var(--muted)]">Belum ada kategori. Tambahkan “Makanan”, “Minuman”, atau “Lauk”.</p> : <ul className="divide-y divide-[var(--line)]">{categories.map((category) => <li key={category.id} className="flex items-center gap-3 p-4">{editing === category.id ? <><input autoFocus value={editName} onChange={(e) => setEditName(e.target.value)} className="min-w-0 flex-1 rounded-lg border border-[var(--green)] px-3 py-2 text-sm outline-none" /><button onClick={() => rename(category)} disabled={pending} className="rounded-lg bg-[var(--green)] p-2 text-white" aria-label="Simpan nama"><Check className="size-4" /></button><button onClick={() => setEditing(null)} className="rounded-lg border border-[var(--line)] p-2" aria-label="Batal"><X className="size-4" /></button></> : <><div className="min-w-0 flex-1"><p className="font-bold">{category.name}</p><p className="text-xs text-[var(--muted)]">Urutan {category.sort_order}</p></div><button onClick={() => { setEditing(category.id); setEditName(category.name) }} className="rounded-lg border border-[var(--line)] px-3 py-2 text-xs font-bold hover:bg-[var(--cream)]">Ubah</button><button onClick={() => setDeleting(category)} className="rounded-lg p-2 text-[var(--muted)] hover:bg-red-50 hover:text-red-600" aria-label={`Hapus ${category.name}`}><Trash2 className="size-4" /></button></>}</li>)}</ul>}
       </div>
 

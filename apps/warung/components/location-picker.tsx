@@ -51,7 +51,7 @@ export function LocationPicker({ store }: { store: Store }) {
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[.68fr_1.32fr]">
+    <div className="seller-panel grid gap-6 p-5 lg:grid-cols-[.68fr_1.32fr] lg:p-6">
       <div className="space-y-5">
         <div>
           <label htmlFor="latitude" className="mb-2 block text-sm font-semibold">
@@ -63,7 +63,7 @@ export function LocationPicker({ store }: { store: Store }) {
             step="any"
             value={Number.isFinite(latitude) ? latitude : ""}
             onChange={(event) => setLatitude(Number(event.target.value))}
-            className="w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] px-4 py-3 text-sm outline-none focus:border-[var(--green)]"
+            className="seller-input w-full text-sm"
           />
         </div>
         <div>
@@ -76,13 +76,13 @@ export function LocationPicker({ store }: { store: Store }) {
             step="any"
             value={Number.isFinite(longitude) ? longitude : ""}
             onChange={(event) => setLongitude(Number(event.target.value))}
-            className="w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] px-4 py-3 text-sm outline-none focus:border-[var(--green)]"
+            className="seller-input w-full text-sm"
           />
         </div>
         <button
           onClick={useMyLocation}
           type="button"
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[var(--line)] px-4 py-3 text-sm font-bold text-[var(--green)] transition hover:bg-[var(--cream)]"
+          className="seller-btn seller-btn-outline w-full"
         >
           <LocateFixed className="size-4" /> Gunakan lokasi saya
         </button>
@@ -90,7 +90,7 @@ export function LocationPicker({ store }: { store: Store }) {
           onClick={submit}
           disabled={pending}
           type="button"
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--green)] px-4 py-3 text-sm font-bold text-white transition hover:bg-[var(--green-deep)] disabled:opacity-60"
+          className="seller-btn w-full disabled:opacity-60"
         >
           {pending ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />}
           Simpan lokasi
