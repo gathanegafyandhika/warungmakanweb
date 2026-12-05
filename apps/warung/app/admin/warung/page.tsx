@@ -29,7 +29,7 @@ export default async function AdminStoresPage() {
             </div>
             <p className="mt-4 flex items-start gap-2 text-sm text-[var(--muted)]"><MapPin className="mt-0.5 size-4 shrink-0 text-[var(--orange)]" /> {store.address}</p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
-              <Link href={`/admin/warung/${store.id}`} className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--green)] px-3 py-2 text-xs font-bold text-white transition hover:bg-[var(--green-deep)]"><Pencil className="size-3" /> Edit data</Link>
+              <Link href={`/admin/warung/${store.id}`} className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--green)] px-3 py-2 text-xs font-bold text-white transition hover:bg-[var(--green-deep)]"><Pencil className="size-3" /> Kelola menu & data</Link>
               <Link href="/" target="_blank" className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--muted)] hover:text-[var(--green)]">Halaman publik <ArrowRight className="size-3" /></Link>
               <span className="ml-auto"><AdminDeleteStore storeId={store.id} name={store.name} /></span>
             </div>

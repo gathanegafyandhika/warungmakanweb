@@ -55,7 +55,7 @@ export function MenuForm({
       const result = await (onSave ? onSave(values) : saveMenu(values))
       if (result.ok) {
         toast.success(result.message)
-        router.push("/dashboard/menu")
+        if (!onSave) router.push("/dashboard/menu")
         router.refresh()
       } else toast.error(result.message)
     })
