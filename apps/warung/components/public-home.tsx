@@ -53,7 +53,7 @@ export function PublicHome({
       <section className="relative overflow-hidden bg-[var(--green)] text-white">
         <div className="pointer-events-none absolute -right-36 -top-80 size-[44rem] rounded-full border-[4.5rem] border-[#3540a9]" />
         <div className="pointer-events-none absolute -bottom-32 -left-24 size-72 rounded-full bg-[var(--lime)]/15 blur-3xl" />
-        <nav className="relative z-10 mx-auto flex max-w-[1180px] items-center justify-between px-5 py-6 sm:px-8 lg:py-8">
+        <nav className="relative z-10 mx-auto flex max-w-[1100px] items-center justify-between px-5 py-6 sm:px-8 lg:py-8">
           <a href="#atas" className="display text-[1.7rem] text-white">
             {store.name}<span className="text-[var(--lime)]">.</span>
           </a>
@@ -66,7 +66,7 @@ export function PublicHome({
           <a href="/login" className="rounded-full border border-white/60 px-4 py-2 text-xs font-bold text-white sm:hidden">Masuk</a>
         </nav>
 
-        <div id="atas" className="relative z-10 mx-auto grid max-w-[1180px] gap-12 px-5 pb-20 pt-10 sm:px-8 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:gap-16 lg:pb-28 lg:pt-16">
+        <div id="atas" className="relative z-10 mx-auto grid max-w-[1100px] gap-12 px-5 pb-20 pt-10 sm:px-8 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:gap-16 lg:pb-28 lg:pt-16">
           <div className="reveal">
             <div className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-extrabold ${store.is_open ? "bg-[var(--lime)] text-[var(--green)]" : "bg-[var(--soft-blue)] text-[var(--green)]"}`}>
               <span className={`size-2 rounded-full ${store.is_open ? "bg-[var(--green)]" : "bg-[var(--orange)]"}`} />
@@ -111,7 +111,7 @@ export function PublicHome({
       </section>
 
       <section className="bg-[var(--lime)] px-5 py-8 sm:px-8">
-        <div className="mx-auto grid max-w-[1180px] gap-6 sm:grid-cols-[1fr_1.4fr_1fr] sm:gap-8">
+        <div className="mx-auto grid max-w-[1100px] gap-6 sm:grid-cols-[1fr_1.4fr_1fr] sm:gap-8">
           <div><p className="text-xs font-extrabold uppercase tracking-wider text-[var(--green)]">Jam buka</p><p className="mt-1 font-bold text-[var(--ink)]">{store.opening_hours ?? "Setiap hari"}</p></div>
           <div><p className="text-xs font-extrabold uppercase tracking-wider text-[var(--green)]">Alamat</p><p className="mt-1 font-bold text-[var(--ink)]">{store.address}</p></div>
           <div className="sm:text-right"><p className="text-xs font-extrabold uppercase tracking-wider text-[var(--green)]">WhatsApp</p><p className="mt-1 font-bold text-[var(--ink)]">{store.whatsapp ?? "Tersedia saat jam buka"}</p></div>
@@ -119,7 +119,7 @@ export function PublicHome({
       </section>
 
       <section id="menu" className="paper-grid px-5 py-20 sm:px-8 lg:py-24">
-        <div className="mx-auto max-w-[1180px]">
+        <div className="mx-auto max-w-[1100px]">
           <div className="mb-9 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div><p className="eyebrow text-[var(--orange)]">Dari dapur hari ini</p><h2 className="display mt-2 text-5xl text-[var(--ink)]">Menu favorit</h2></div>
             <p className="max-w-xs text-sm leading-relaxed text-[var(--muted)]">Kami masak dalam porsi kecil supaya setiap sajian tetap hangat dan segar.</p>
@@ -140,14 +140,14 @@ export function PublicHome({
       </section>
 
       <section id="lokasi" className="bg-[var(--paper)] px-5 py-20 sm:px-8 lg:py-28">
-        <div className="mx-auto grid max-w-[1180px] gap-10 lg:grid-cols-[.85fr_1.15fr] lg:items-center">
+        <div className="mx-auto grid max-w-[1100px] gap-10 lg:grid-cols-[.85fr_1.15fr] lg:items-center">
           <div><p className="eyebrow text-[var(--orange)]">Mampir, yuk</p><h2 className="display mt-2 text-5xl leading-tight text-[var(--ink)]">Temukan kami<br /><span className="text-[var(--green)]">di Kota Malang.</span></h2><p className="mt-6 max-w-sm leading-relaxed text-[var(--muted)]">{store.address}</p><a target="_blank" rel="noreferrer" href={googleMapsUrl(store.latitude, store.longitude)} className="mt-8 inline-flex h-13 items-center gap-2 rounded-full bg-[var(--green)] px-7 text-sm font-bold text-white transition hover:-translate-y-1 hover:bg-[var(--green-deep)]"><MapPin className="size-4" /> Buka di Google Maps</a></div>
           <div className="overflow-hidden rounded-[2rem] border-[10px] border-white bg-white shadow-xl"><MapView store={store} /></div>
         </div>
       </section>
 
-      <section id="kontak" className="bg-[var(--orange)] px-5 py-16 text-white sm:px-8"><div className="mx-auto flex max-w-[1180px] flex-col gap-8 sm:flex-row sm:items-center sm:justify-between"><div><p className="eyebrow text-white/70">Pesan meja atau tanya menu</p><h2 className="display mt-2 text-5xl">Sapa kami.</h2></div><div className="flex flex-wrap gap-3"><a target="_blank" rel="noreferrer" href={whatsappUrl(store.whatsapp)} className="inline-flex h-13 items-center gap-2 rounded-full bg-white px-6 text-sm font-bold text-[var(--green)] transition hover:-translate-y-1"><MessageCircle className="size-4" /> WhatsApp</a>{store.instagram && <a target="_blank" rel="noreferrer" href={instagramUrl} className="inline-flex h-13 items-center gap-2 rounded-full border border-white/60 px-6 text-sm font-bold transition hover:-translate-y-1 hover:border-white"><Camera className="size-4" /> Instagram</a>}</div></div></section>
-      <footer className="bg-[var(--green-deep)] px-5 py-8 text-white sm:px-8"><div className="mx-auto flex max-w-[1180px] flex-wrap items-center justify-between gap-5"><a href="#atas" className="display text-2xl">{store.name}<span className="text-[var(--lime)]">.</span></a><div className="flex gap-6 text-sm text-[var(--soft-blue)]"><a href="#menu" className="hover:text-white">Menu</a><a href="#lokasi" className="hover:text-white">Lokasi</a><a href="#kontak" className="hover:text-white">Kontak</a><a href="/login" className="hover:text-white">Masuk penjual</a></div></div><div className="mx-auto mt-6 max-w-[1180px] border-t border-white/15 pt-5 text-xs text-[var(--soft-blue)]">© {new Date().getFullYear()} {store.name}. Dibuat dengan rasa.</div></footer>
+      <section id="kontak" className="bg-[var(--orange)] px-5 py-16 text-white sm:px-8"><div className="mx-auto flex max-w-[1100px] flex-col gap-8 sm:flex-row sm:items-center sm:justify-between"><div><p className="eyebrow text-white/70">Pesan meja atau tanya menu</p><h2 className="display mt-2 text-5xl">Sapa kami.</h2></div><div className="flex flex-wrap gap-3"><a target="_blank" rel="noreferrer" href={whatsappUrl(store.whatsapp)} className="inline-flex h-13 items-center gap-2 rounded-full bg-white px-6 text-sm font-bold text-[var(--green)] transition hover:-translate-y-1"><MessageCircle className="size-4" /> WhatsApp</a>{store.instagram && <a target="_blank" rel="noreferrer" href={instagramUrl} className="inline-flex h-13 items-center gap-2 rounded-full border border-white/60 px-6 text-sm font-bold transition hover:-translate-y-1 hover:border-white"><Camera className="size-4" /> Instagram</a>}</div></div></section>
+      <footer className="bg-[var(--green-deep)] px-5 py-8 text-white sm:px-8"><div className="mx-auto flex max-w-[1100px] flex-wrap items-center justify-between gap-5"><a href="#atas" className="display text-2xl">{store.name}<span className="text-[var(--lime)]">.</span></a><div className="flex gap-6 text-sm text-[var(--soft-blue)]"><a href="#menu" className="hover:text-white">Menu</a><a href="#lokasi" className="hover:text-white">Lokasi</a><a href="#kontak" className="hover:text-white">Kontak</a><a href="/login" className="hover:text-white">Masuk penjual</a></div></div><div className="mx-auto mt-6 max-w-[1100px] border-t border-white/15 pt-5 text-xs text-[var(--soft-blue)]">© {new Date().getFullYear()} {store.name}. Dibuat dengan rasa.</div></footer>
     </main>
   )
 }
