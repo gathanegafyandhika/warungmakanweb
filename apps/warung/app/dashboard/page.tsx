@@ -2,6 +2,7 @@ import Link from "next/link"
 import { ArrowRight, CircleCheck, CircleSlash, Tags, Utensils } from "lucide-react"
 import { DashboardHeader, StatCard } from "@/components/dashboard-card"
 import { SetupStore } from "@/components/dashboard/setup-store"
+import { StockManager } from "@/components/stock-manager"
 import { getDashboardData } from "@/lib/data"
 import { formatRupiah } from "@/lib/format"
 import { isMenuAvailable, isStockLow } from "@/lib/types"
@@ -34,7 +35,19 @@ export default async function DashboardPage() {
         <StatCard label="Stok menipis" value={lowStock} detail="Perlu segera ditambah" icon={CircleSlash} />
       </div>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[1.25fr_.75fr]">
+      <section className="mt-6 rounded-2xl border border-[var(--line)] bg-white p-5 sm:p-6">
+         <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+           <div>
+             <p className="eyebrow text-[var(--orange)]">Atur persediaan</p>
+             <h2 className="mt-1 text-xl font-bold">Kelola jumlah stok</h2>
+             <p className="mt-1 text-sm text-[var(--muted)]">Tambah, kurangi, atau koreksi stok setiap menu langsung dari dashboard.</p>
+           </div>
+           <Link href="/dashboard/stok" className="inline-flex items-center gap-2 text-sm font-bold text-[var(--green)] hover:underline">Buka stok harian <ArrowRight className="size-4" /></Link>
+         </div>
+         <StockManager menu={menu} compact />
+       </section>
+
+       <div className="mt-6 grid gap-6 lg:grid-cols-[1.25fr_.75fr]">
         <section className="rounded-2xl border border-[var(--line)] bg-white">
           <div className="flex items-center justify-between border-b border-[var(--line)] px-5 py-4">
             <h2 className="font-bold">Menu terbaru</h2>

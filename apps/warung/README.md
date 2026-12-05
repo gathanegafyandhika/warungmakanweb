@@ -179,7 +179,7 @@ CRON_SECRET=your-cron-secret
 NEXT_PUBLIC_SITE_URL=http://localhost:3001
 ```
 
-Untuk production Vercel, gunakan `apps/warung/.env.production.example` sebagai template. Aplikasi Warung menjadi halaman utama dan diakses melalui `https://warungmakanbuuul.vercel.app`; login penjual tersedia di `/login`. Nilai production dimasukkan melalui **Vercel → Project Settings → Environment Variables**, bukan di-commit ke GitHub.
+Untuk production Vercel, gunakan `apps/warung/.env.production.example` sebagai template. Aplikasi Warung menjadi halaman utama dan diakses melalui `https://warungmakanbusul.vercel.app`; login penjual tersedia di `/login`. Nilai production dimasukkan melalui **Vercel → Project Settings → Environment Variables**, bukan di-commit ke GitHub.
 
 | Variabel | Wajib | Dipakai di | Keterangan |
 |---|---|---|---|

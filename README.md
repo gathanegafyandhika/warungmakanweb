@@ -294,7 +294,7 @@ Dashboard admin Web terpisah tidak ditampilkan pada root production; login penju
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
    - `SUPABASE_SERVICE_ROLE_KEY`
    - `CRON_SECRET`
-   - `NEXT_PUBLIC_SITE_URL=https://warungmakanbuuul.vercel.app`
+   - `NEXT_PUBLIC_SITE_URL=https://warungmakanbusul.vercel.app`
 4. Deploy project.
 5. Tambahkan URL Vercel ke Supabase Auth URL Configuration.
 6. Pastikan `stock.sql` sudah dijalankan agar halaman stok aktif.
@@ -302,7 +302,7 @@ Dashboard admin Web terpisah tidak ditampilkan pada root production; login penju
 URL production:
 
 ```text
-https://warungmakanbuuul.vercel.app
+https://warungmakanbusul.vercel.app
 ```
 
 Panduan instalasi lebih detail tersedia di [`apps/warung/README.md`](./apps/warung/README.md).
@@ -322,7 +322,7 @@ Panduan instalasi lebih detail tersedia di [`apps/warung/README.md`](./apps/waru
 
 - Nama aplikasi: `warungmakanbuuul`
 - Repository: [github.com/gathanegafyandhika/warungmakanweb](https://github.com/gathanegafyandhika/warungmakanweb)
-- Deployment: [warungmakanbuuul.vercel.app](https://warungmakanbuuul.vercel.app)
+- Deployment: [warungmakanbuuul.vercel.app](https://warungmakanbusul.vercel.app)
 - Aplikasi publik Warung: `apps/warung` (root production `/`)
 - Login penjual: `/login`
 - API: `apps/api`
