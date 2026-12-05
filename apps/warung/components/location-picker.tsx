@@ -55,8 +55,8 @@ export function LocationPicker({ store }: { store: Store }) {
     <div className="space-y-4">
       <div className="seller-panel grid gap-6 p-5 lg:grid-cols-[.68fr_1.32fr] lg:p-6">
         <div className="space-y-5">
-        <div>
-          <label htmlFor="latitude" className="mb-2 block text-sm font-semibold">
+          <div>
+            <label htmlFor="latitude" className="mb-2 block text-sm font-semibold">
             Latitude
           </label>
           <input
@@ -67,9 +67,9 @@ export function LocationPicker({ store }: { store: Store }) {
             onChange={(event) => setLatitude(Number(event.target.value))}
             className="seller-input w-full text-sm"
           />
-        </div>
-        <div>
-          <label htmlFor="longitude" className="mb-2 block text-sm font-semibold">
+          </div>
+          <div>
+            <label htmlFor="longitude" className="mb-2 block text-sm font-semibold">
             Longitude
           </label>
           <input
@@ -80,31 +80,31 @@ export function LocationPicker({ store }: { store: Store }) {
             onChange={(event) => setLongitude(Number(event.target.value))}
             className="seller-input w-full text-sm"
           />
-        </div>
-        <button
-          onClick={useMyLocation}
-          type="button"
-          className="seller-btn seller-btn-outline w-full"
-        >
-          <LocateFixed className="size-4" /> Gunakan lokasi saya
-        </button>
-        <button
-          onClick={submit}
-          disabled={pending}
-          type="button"
-          className="seller-btn w-full disabled:opacity-60"
-        >
-          {pending ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />}
-          Simpan lokasi
-        </button>
-        <p className="text-xs leading-relaxed text-[var(--muted)]">
-          Klik peta atau geser marker untuk memindahkan titik. Angka latitude dan
-          longitude ikut berubah otomatis.
-        </p>
+          </div>
+          <button
+            onClick={useMyLocation}
+            type="button"
+            className="seller-btn seller-btn-outline w-full"
+          >
+            <LocateFixed className="size-4" /> Gunakan lokasi saya
+          </button>
+          <button
+            onClick={submit}
+            disabled={pending}
+            type="button"
+            className="seller-btn w-full disabled:opacity-60"
+          >
+            {pending ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />}
+            Simpan lokasi
+          </button>
+          <p className="text-xs leading-relaxed text-[var(--muted)]">
+            Klik peta atau geser marker untuk memindahkan titik. Angka latitude dan
+            longitude ikut berubah otomatis.
+          </p>
         </div>
         <LocationPickerMap
           latitude={latitude}
-        longitude={longitude}
+          longitude={longitude}
           onChange={(lat, lng) => {
             setLatitude(Number(lat.toFixed(6)))
             setLongitude(Number(lng.toFixed(6)))
