@@ -123,8 +123,8 @@ export function MenuForm({
           </select>
         </div>
 
-        <div className="sm:col-span-2">
-          <p className="mb-2 block text-sm font-semibold">Foto menu</p>
+        <div className="sm:col-span-2 rounded-2xl border border-[var(--line)] bg-[var(--paper)] p-4">
+          <div className="mb-3 flex items-center justify-between gap-3"><div><p className="text-sm font-bold">Foto menu</p><p className="mt-1 text-xs text-[var(--muted)]">Tambahkan atau ganti foto menu dari perangkatmu.</p></div><span className="rounded-full bg-[var(--lime)]/30 px-2.5 py-1 text-[10px] font-bold text-[var(--green-deep)]">Opsional</span></div>
           <ImageUploader
             storeId={storeId}
             value={watch("image_url")}

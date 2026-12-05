@@ -142,7 +142,7 @@ export function ImageUploader({
             type="button"
             disabled={uploading}
             onClick={() => inputRef.current?.click()}
-            className="inline-flex items-center gap-2 rounded-xl border border-[var(--line)] px-4 py-2.5 text-sm font-bold transition hover:bg-[var(--cream)] disabled:opacity-60"
+            className="seller-btn seller-btn-outline px-4 py-2.5 disabled:opacity-60"
           >
             {uploading ? <Loader2 className="size-4 animate-spin" /> : <UploadCloud className="size-4" />}
             {value ? "Ganti foto" : "Unggah foto"}
@@ -151,7 +151,7 @@ export function ImageUploader({
             <button
               type="button"
               onClick={() => onChange(null)}
-              className="ml-2 inline-flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-bold text-red-600 transition hover:bg-red-50"
+              className="ml-2 inline-flex items-center gap-2 rounded-full px-3 py-2.5 text-sm font-bold text-red-600 transition hover:bg-red-50"
             >
               <Trash2 className="size-4" /> Hapus
             </button>
@@ -164,7 +164,7 @@ export function ImageUploader({
             value={value ?? ""}
             onChange={(event) => onChange(event.target.value)}
             placeholder="atau tempel URL foto"
-            className="mt-3 w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] px-3 py-2 text-xs outline-none focus:border-[var(--green)]"
+            className="seller-input mt-3 w-full text-xs"
           />
         </div>
       </div>
