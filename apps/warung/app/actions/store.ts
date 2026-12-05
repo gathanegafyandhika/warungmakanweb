@@ -28,7 +28,7 @@ export async function createStore(): Promise<ActionResult> {
 
   const { error } = await supabase.from("store").insert({
     owner_id: user.id,
-    name: "Warung Nasi Bu\u2019Sul",
+    name: "Warung Nasi Bu'Sul",
     tagline: "Masakan rumahan, rasa yang selalu dirindukan.",
     address: "Jl. Sumbersari Gg. II, Sumbersari, Kec. Lowokwaru, Kota Malang, Jawa Timur 65145",
     latitude: -7.9771,

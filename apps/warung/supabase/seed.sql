@@ -23,7 +23,7 @@ begin
   )
   values (
     owner,
-    'Warung Nasi Bu’Sul',
+    'Warung Nasi Bu''Sul',
     'Masakan rumahan, rasa yang selalu dirindukan.',
     'Jl. Sumbersari Gg. II, Sumbersari, Kec. Lowokwaru, Kota Malang, Jawa Timur 65145',
     -7.9771,

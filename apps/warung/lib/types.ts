@@ -72,7 +72,7 @@ export type Store = {
 export const demoStore: Store = {
   id: "demo-store",
   owner_id: "demo-owner",
-  name: "Warung Nasi Bu\u2019Sul",
+  name: "Warung Nasi Bu'Sul",
   tagline: "Masakan rumahan, rasa yang selalu dirindukan.",
   address: "Jl. Sumbersari Gg. II, Sumbersari, Kec. Lowokwaru, Kota Malang, Jawa Timur 65145",
   latitude: -7.9771,
