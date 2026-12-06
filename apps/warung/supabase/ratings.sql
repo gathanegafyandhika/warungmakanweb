@@ -22,7 +22,7 @@ alter table public.store
   check (google_review_count >= 0 or google_review_count is null);
 
 update public.store
-set google_maps_url = 'https://share.google/2CDU3IDkQTrNIMUGE',
+set google_maps_url = 'https://www.google.com/maps/place/Warung+Makan+Bu+SUL/@-7.9532223,112.606066,17z/data=!3m1!4b1!4m6!3m5!1s0x2e78827aafa573ff:0x34c2932d9f724f43!8m2!3d-7.9532276!4d112.6086409!16s%2Fg%2F11bxfqgfmv?hl=id&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D',
     google_rating = 4.8,
     google_review_count = 18
 where name ilike '%bu%sul%';
