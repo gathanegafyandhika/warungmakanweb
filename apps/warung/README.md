@@ -83,8 +83,9 @@ Isi `.env.local` pada langkah [Environment variables](#7-environment-variables).
    - Membuat tabel `audit_logs` dan trigger system logs.
    - Menambahkan policy admin untuk pengelolaan sistem.
 5. Jalankan file `apps/warung/supabase/stock.sql` untuk mengaktifkan manajemen stok.
-6. Buka **Authentication → Users**, lalu buat user pertama.
-7. Promosikan user tersebut menjadi admin:
+6. Jalankan `apps/warung/supabase/ratings.sql` untuk menambahkan link Google Maps, link GoFood, serta rating Google dan jumlah ulasan.
+7. Buka **Authentication → Users**, lalu buat user pertama.
+8. Promosikan user tersebut menjadi admin:
 
 ```sql
 update public.profiles
@@ -92,11 +93,11 @@ set role = 'admin'
 where email = 'email-admin@example.com';
 ```
 
-8. Opsional: jalankan `apps/warung/supabase/seed.sql` untuk mengisi contoh toko, kategori, dan menu. Seed memakai user pertama di `auth.users`.
+9. Opsional: jalankan `apps/warung/supabase/seed.sql` untuk mengisi contoh toko, kategori, menu, link GoFood, dan rating Google. Seed memakai user pertama di `auth.users`.
 
-9. Buka **Authentication → Providers → Email**, matikan **Enable signup** jika aplikasi hanya boleh diakses lewat akun yang dibuat admin.
+10. Buka **Authentication → Providers → Email**, matikan **Enable signup** jika aplikasi hanya boleh diakses lewat akun yang dibuat admin.
 
-10. Buka **Project Settings → API**, salin:
+11. Buka **Project Settings → API**, salin:
    - Project URL
    - `anon public` key
    - `service_role` key
@@ -375,6 +376,7 @@ apps/warung/
 │   ├── schema.sql          # Tabel, RLS, storage
 │   ├── admin.sql           # Profiles, role, policy admin, index
 │   ├── stock.sql           # Kolom stok, log, RPC atomik, reset
+│   ├── ratings.sql         # Link Google Maps, GoFood, dan rating
 │   └── seed.sql            # Data contoh
 └── .env.example
 ```
