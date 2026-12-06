@@ -21,12 +21,37 @@ export async function getAdminStoreMenu(storeId: string) {
 
 export type AdminStockItem = Pick<MenuItem, "id" | "store_id" | "name" | "stock" | "daily_stock" | "minimum_stock" | "stock_unit" | "track_stock"> & { store_name: string }
 
+export type AdminAuditLog = {
+  id: number
+  action: "INSERT" | "UPDATE" | "DELETE" | string
+  entity_type: string
+  entity_id: string | null
+  actor_id: string | null
+  actor_email: string | null
+  actor_role: string | null
+  old_data: Record<string, unknown> | null
+  new_data: Record<string, unknown> | null
+  created_at: string
+}
+
 export type AdminStats = {
-  sellers: number
-  activeSellers: number
   stores: number
   openStores: number
   menus: number
+  auditLogs: number
+}
+
+export async function getAdminLogs(limit = 100) {
+  const admin = await requireAdmin()
+  if ("error" in admin) return []
+
+  const { data } = await admin.supabase
+    .from("audit_logs")
+    .select("id, action, entity_type, entity_id, actor_id, actor_email, actor_role, old_data, new_data, created_at")
+    .order("created_at", { ascending: false })
+    .limit(limit)
+
+  return (data ?? []) as AdminAuditLog[]
 }
 
 export async function getAdminStore(storeId: string) {
@@ -42,7 +67,7 @@ export async function getAdminData() {
   if ("error" in admin) return null
 
   const supabase = admin.supabase
-  const [{ data: profiles }, { data: stores }, { count: menuCount }, { data: menuItems }] = await Promise.all([
+  const [{ data: profiles }, { data: stores }, { count: menuCount }, { data: menuItems }, { count: auditLogCount }] = await Promise.all([
     supabase
       .from("profiles")
       .select("id, email, full_name, role, is_active, created_at")
@@ -54,6 +79,7 @@ export async function getAdminData() {
       .order("updated_at", { ascending: false }),
     supabase.from("menu_items").select("id", { count: "exact", head: true }),
     supabase.from("menu_items").select("id, store_id, name, stock, daily_stock, minimum_stock, stock_unit, track_stock"),
+    supabase.from("audit_logs").select("id", { count: "exact", head: true }),
   ])
 
   const storesByOwner = new Map((stores ?? []).map((store) => [store.owner_id, store]))
@@ -70,11 +96,10 @@ export async function getAdminData() {
       store_name: (stores ?? []).find((store) => store.id === item.store_id)?.name ?? "Warung tidak dikenal",
     })) as AdminStockItem[],
     stats: {
-      sellers: sellers.length,
-      activeSellers: sellers.filter((seller) => seller.is_active).length,
       stores: (stores ?? []).length,
       openStores: (stores ?? []).filter((store) => store.is_open).length,
       menus: menuCount ?? 0,
+      auditLogs: auditLogCount ?? 0,
     } satisfies AdminStats,
   }
 }

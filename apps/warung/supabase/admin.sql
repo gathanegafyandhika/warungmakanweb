@@ -103,3 +103,97 @@ create policy "admin manage menu images" on storage.objects for all
 -- update public.profiles
 -- set role = 'admin'
 -- where email = 'admin@warung.id';
+
+-- Audit trail untuk admin. Jalankan blok ini setelah schema.sql, stock.sql,
+-- dan bagian role di atas sudah terpasang.
+create table if not exists public.audit_logs (
+  id bigint generated always as identity primary key,
+  action text not null check (action in ('INSERT', 'UPDATE', 'DELETE')),
+  entity_type text not null,
+  entity_id text,
+  actor_id uuid references auth.users(id) on delete set null,
+  actor_email text,
+  actor_role text,
+  old_data jsonb,
+  new_data jsonb,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists audit_logs_created_idx on public.audit_logs(created_at desc);
+create index if not exists audit_logs_entity_idx on public.audit_logs(entity_type, created_at desc);
+
+alter table public.audit_logs enable row level security;
+drop policy if exists "admin read audit logs" on public.audit_logs;
+create policy "admin read audit logs" on public.audit_logs for select
+  to authenticated using (public.is_admin());
+
+-- Beri akses tabel agar PostgREST dapat melayani halaman system logs.
+grant select on public.audit_logs to authenticated;
+
+create or replace function public.write_audit_log()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  before_data jsonb;
+  after_data jsonb;
+  record_data jsonb;
+  current_actor uuid;
+  current_email text;
+  current_role text;
+begin
+  before_data := case when tg_op in ('UPDATE', 'DELETE') then to_jsonb(old) else null end;
+  after_data := case when tg_op in ('INSERT', 'UPDATE') then to_jsonb(new) else null end;
+  record_data := coalesce(after_data, before_data);
+  current_actor := auth.uid();
+
+  select p.email, p.role into current_email, current_role
+  from public.profiles p
+  where p.id = current_actor;
+
+  if tg_table_name = 'audit_logs' then
+    return coalesce(new, old);
+  end if;
+
+  insert into public.audit_logs (
+    action, entity_type, entity_id, actor_id, actor_email, actor_role,
+    old_data, new_data
+  ) values (
+    tg_op,
+    case when tg_table_schema = 'public' then tg_table_name else tg_table_schema || '.' || tg_table_name end,
+    coalesce(record_data ->> 'id', record_data ->> 'menu_item_id', record_data ->> 'path', record_data ->> 'name'),
+    current_actor,
+    current_email,
+    current_role,
+    before_data,
+    after_data
+  );
+
+  return coalesce(new, old);
+end;
+$$;
+
+revoke all on function public.write_audit_log() from public;
+grant execute on function public.write_audit_log() to authenticated;
+
+drop trigger if exists audit_store_changes on public.store;
+create trigger audit_store_changes after insert or update or delete on public.store
+for each row execute function public.write_audit_log();
+
+drop trigger if exists audit_category_changes on public.categories;
+create trigger audit_category_changes after insert or update or delete on public.categories
+for each row execute function public.write_audit_log();
+
+drop trigger if exists audit_menu_changes on public.menu_items;
+create trigger audit_menu_changes after insert or update or delete on public.menu_items
+for each row execute function public.write_audit_log();
+
+drop trigger if exists audit_profile_changes on public.profiles;
+create trigger audit_profile_changes after insert or update or delete on public.profiles
+for each row execute function public.write_audit_log();
+
+drop trigger if exists audit_stock_log_changes on public.stock_logs;
+create trigger audit_stock_log_changes after insert or update or delete on public.stock_logs
+for each row execute function public.write_audit_log();

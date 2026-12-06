@@ -4,11 +4,12 @@ import { useState, useTransition } from "react"
 import Link from "next/link"
 import { toast } from "sonner"
 import { LocateFixed, Loader2, Save } from "lucide-react"
+import { saveAdminStore } from "@/app/actions/admin"
 import { saveStore } from "@/app/actions/store"
 import { LocationPickerMap } from "@/components/location-picker-map"
 import type { Store } from "@/lib/types"
 
-export function LocationPicker({ store }: { store: Store }) {
+export function LocationPicker({ store, adminMode = false }: { store: Store; adminMode?: boolean }) {
   const [latitude, setLatitude] = useState(store.latitude)
   const [longitude, setLongitude] = useState(store.longitude)
   const [pending, start] = useTransition()
@@ -35,7 +36,7 @@ export function LocationPicker({ store }: { store: Store }) {
       return
     }
     start(async () => {
-      const result = await saveStore({
+      const values = {
         name: store.name,
         tagline: store.tagline ?? "",
         address: store.address,
@@ -45,7 +46,8 @@ export function LocationPicker({ store }: { store: Store }) {
         instagram: store.instagram ?? "",
         opening_hours: store.opening_hours ?? "",
         is_open: store.is_open,
-      })
+      }
+      const result = adminMode ? await saveAdminStore(store.id, values) : await saveStore(values)
       if (result.ok) toast.success(result.message)
       else toast.error(result.message)
     })

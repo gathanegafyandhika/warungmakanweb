@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache"
 import { createServiceRoleClient, requireAdmin } from "@/lib/admin"
 import { blankToNull, firstIssue, type ActionResult } from "@/lib/guard"
-import { menuSchema, sellerSchema, storeSchema, type MenuInput, type SellerInput, type StoreInput } from "@/lib/validators"
+import { categorySchema, menuSchema, sellerSchema, storeSchema, type CategoryInput, type MenuInput, type SellerInput, type StoreInput } from "@/lib/validators"
 
 function adminError(result: { error?: string }) {
   return { ok: false, message: result.error ?? "Akses admin diperlukan." } satisfies ActionResult
@@ -95,6 +95,37 @@ export async function saveAdminStore(storeId: string, input: StoreInput): Promis
   revalidatePath("/admin")
   revalidatePath("/")
   return { ok: true, message: "Data warung berhasil diperbarui." }
+}
+
+export async function saveAdminCategory(storeId: string, input: CategoryInput): Promise<ActionResult> {
+  const parsed = categorySchema.safeParse(input)
+  if (!parsed.success) return { ok: false, message: firstIssue(parsed.error) }
+
+  const admin = await requireAdmin()
+  if ("error" in admin) return adminError(admin)
+
+  const payload = { name: parsed.data.name, sort_order: parsed.data.sort_order }
+  const query = parsed.data.id
+    ? admin.supabase.from("categories").update(payload).eq("id", parsed.data.id).eq("store_id", storeId)
+    : admin.supabase.from("categories").insert({ ...payload, store_id: storeId })
+  const { error } = await query
+  if (error) return { ok: false, message: `Gagal menyimpan kategori: ${error.message}` }
+
+  revalidatePath(`/admin/warung/${storeId}`)
+  revalidatePath("/")
+  return { ok: true, message: parsed.data.id ? "Kategori berhasil diperbarui." : "Kategori berhasil ditambahkan." }
+}
+
+export async function deleteAdminCategory(storeId: string, categoryId: string): Promise<ActionResult> {
+  const admin = await requireAdmin()
+  if ("error" in admin) return adminError(admin)
+
+  const { error } = await admin.supabase.from("categories").delete().eq("id", categoryId).eq("store_id", storeId)
+  if (error) return { ok: false, message: `Gagal menghapus kategori: ${error.message}` }
+
+  revalidatePath(`/admin/warung/${storeId}`)
+  revalidatePath("/")
+  return { ok: true, message: "Kategori berhasil dihapus." }
 }
 
 export async function saveAdminMenu(storeId: string, input: MenuInput): Promise<ActionResult> {
