@@ -79,7 +79,7 @@ export const demoStore: Store = {
   longitude: 112.6094,
   whatsapp: "0821-3109-2076",
   instagram: "@warungnasibusul",
-  opening_hours: "Senin\u2013Sabtu \u00b7 06.00\u201315.00",
+  opening_hours: "Senin sampai Sabtu, pukul 06.00 sampai 15.00",
   is_open: true,
 }
 

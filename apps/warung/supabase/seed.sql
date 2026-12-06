@@ -30,7 +30,7 @@ begin
     112.6094,
     '0821-3109-2076',
     '@warungnasibusul',
-    'Senin–Sabtu · 06.00–15.00',
+    'Senin sampai Sabtu, pukul 06.00 sampai 15.00',
     true
   )
   on conflict (owner_id) do nothing;

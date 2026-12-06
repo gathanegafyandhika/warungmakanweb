@@ -4,7 +4,7 @@ import { DashboardHeader, StatCard } from "@/components/dashboard-card"
 import { SetupStore } from "@/components/dashboard/setup-store"
 import { MapView } from "@/components/map-view"
 import { getDashboardData } from "@/lib/data"
-import { formatRupiah } from "@/lib/format"
+import { formatOpeningHours, formatRupiah } from "@/lib/format"
 import { isMenuAvailable } from "@/lib/types"
 import { isSupabaseConfigured } from "@/lib/supabase/config"
 
@@ -31,7 +31,7 @@ export default async function DashboardPage() {
         {menu.length === 0 ? <div className="p-10 text-center text-sm text-[var(--muted)]">Belum ada menu. <Link href="/dashboard/menu/baru" className="font-bold text-[var(--green)]">Tambahkan menu pertama</Link>.</div> : <div className="seller-mobile-scroll"><table className="seller-table"><tbody>{menu.slice(0, 5).map((item) => <tr key={item.id}><td><b>{item.name}</b><small className="block text-xs text-[var(--muted)]">{categories.find((c) => c.id === item.category_id)?.name ?? "Tanpa kategori"}</small></td><td className="text-right font-bold text-[var(--green)]">{formatRupiah(item.price)}</td><td><span className={`inline-flex items-center gap-2 text-xs font-semibold before:size-2 before:rounded-full ${isMenuAvailable(item) ? "before:bg-[var(--green)]" : "before:bg-[var(--orange)]"}`}>{isMenuAvailable(item) ? "Tersedia" : "Habis"}</span></td></tr>)}</tbody></table></div>}
       </section>
       <section className="space-y-4">
-        <div className="seller-navy-panel"><p className="seller-eyebrow">Status toko</p><p className="display mt-2 text-3xl">{store.is_open ? "Sedang buka" : "Sedang tutup"}</p><p className="mt-2 text-sm text-white/70">{store.opening_hours}</p><Link href="/dashboard/profil" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[var(--lime)]">Ubah status <ArrowRight className="size-4" /></Link></div>
+        <div className="seller-navy-panel"><p className="seller-eyebrow">Status warung</p><p className="display mt-2 text-3xl">{store.is_open ? "Sedang buka" : "Sedang tutup"}</p><p className="mt-2 text-sm text-white/70">{formatOpeningHours(store.opening_hours)}</p><Link href="/dashboard/profil" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[var(--lime)]">Ubah status <ArrowRight className="size-4" /></Link></div>
         <div className="seller-panel overflow-hidden"><div className="p-5"><p className="seller-eyebrow">Lokasi</p><p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">{store.address}</p><p className="mt-2 text-xs font-semibold text-[var(--green)]">{store.latitude.toFixed(6)}, {store.longitude.toFixed(6)}</p><Link href="/dashboard/lokasi" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[var(--green)]">Atur titik peta <ArrowRight className="size-4" /></Link></div><MapView store={store} compact /></div>
       </section>
     </div>

@@ -31,7 +31,7 @@ export default async function LoginPage({
         <div className="pointer-events-none absolute -right-52 -top-32 size-[38rem] rounded-full border-[3.5rem] border-[#3540a9]" />
         <div className="pointer-events-none absolute -bottom-32 -left-32 size-72 rounded-full bg-[var(--lime)]/15 blur-3xl" />
         <Link href="/" className="relative z-10 display text-2xl">
-          warungmakanbusul<span className="text-[var(--lime)]">.</span>
+          Bu'Sul<span className="text-[var(--lime)]">.</span>
         </Link>
         <div className="relative z-10 max-w-md">
           <p className="eyebrow text-[var(--lime)]">Ruang penjual & admin</p>
@@ -43,7 +43,7 @@ export default async function LoginPage({
           </p>
         </div>
         <p className="relative z-10 text-xs text-[var(--soft-blue)]/70">
-          © {new Date().getFullYear()} warungmakanbusul
+          © {new Date().getFullYear()} Bu'Sul
         </p>
       </section>
 

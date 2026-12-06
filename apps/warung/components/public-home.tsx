@@ -11,7 +11,7 @@ import {
   Utensils,
 } from "lucide-react"
 import { MapView } from "@/components/map-view"
-import { formatRupiah, googleMapsUrl } from "@/lib/format"
+import { formatOpeningHours, formatRupiah, googleMapsUrl } from "@/lib/format"
 import { isMenuAvailable, type Category, type MenuItem, type Store } from "@/lib/types"
 
 function whatsappUrl(value: string | null) {
@@ -93,7 +93,7 @@ export function PublicHome({ store, categories, menu }: { store: Store; categori
             </div>
             <h1 className="display mt-6 max-w-3xl text-[clamp(3.5rem,7vw,5.75rem)] leading-[1.02] text-white">{store.name}</h1>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-[var(--soft-blue)]">{store.tagline ?? "Masakan rumahan, rasa yang selalu dirindukan."}</p>
-            <div className="mt-7 flex items-center gap-3 text-sm font-bold text-white"><Clock3 className="size-5 text-[var(--lime)]" />{store.opening_hours ?? "Jam buka mengikuti ketersediaan warung"}</div>
+            <div className="mt-7 flex items-center gap-3 text-sm font-bold text-white"><Clock3 className="size-5 text-[var(--lime)]" />{formatOpeningHours(store.opening_hours)}</div>
             <div className="mt-9 flex flex-wrap gap-3">
               <a href="#menu" className="inline-flex h-13 items-center gap-2 rounded-full bg-[var(--lime)] px-8 text-sm font-bold text-[var(--green)] transition hover:-translate-y-1 hover:shadow-lg hover:shadow-black/20">Lihat menu <ArrowUpRight className="size-4" /></a>
               <a href="#lokasi" className="inline-flex h-13 items-center gap-2 rounded-full border border-white/70 px-8 text-sm font-bold text-white transition hover:-translate-y-1 hover:bg-white/10">Lihat lokasi</a>
@@ -113,7 +113,7 @@ export function PublicHome({ store, categories, menu }: { store: Store; categori
 
       <section className="bg-[var(--lime)] px-5 py-8 sm:px-8">
         <div className="mx-auto grid max-w-[1100px] gap-6 sm:grid-cols-[1fr_1.4fr_1fr] sm:gap-8">
-          <div><p className="text-xs font-extrabold uppercase tracking-wider text-[var(--green)]">Jam buka</p><p className="mt-1 font-bold text-[var(--ink)]">{store.opening_hours ?? "Setiap hari"}</p></div>
+          <div><p className="text-xs font-extrabold uppercase tracking-wider text-[var(--green)]">Jam buka</p><p className="mt-1 font-bold text-[var(--ink)]">{formatOpeningHours(store.opening_hours)}</p></div>
           <div><p className="text-xs font-extrabold uppercase tracking-wider text-[var(--green)]">Alamat</p><p className="mt-1 font-bold text-[var(--ink)]">{store.address}</p></div>
           <div className="sm:text-right"><p className="text-xs font-extrabold uppercase tracking-wider text-[var(--green)]">WhatsApp</p><p className="mt-1 font-bold text-[var(--ink)]">{store.whatsapp ?? "Tersedia saat jam buka"}</p></div>
         </div>

@@ -144,4 +144,4 @@ create policy "authenticated delete menu images" on storage.objects for delete
 
 -- Example seed (replace the email with the real Supabase Auth user UUID).
 -- insert into public.store (owner_id, name, tagline, address, latitude, longitude, whatsapp, opening_hours)
--- values ('USER_UUID_HERE', 'Warung Rasa Nusa', 'Masakan rumahan, rasa yang selalu dirindukan.', 'Jl. Ijen No. 18, Klojen, Kota Malang', -7.9535, 112.6094, '6281234567890', 'Senin–Sabtu · 07.00–20.00');
+-- values ('USER_UUID_HERE', 'Warung Rasa Nusa', 'Masakan rumahan, rasa yang selalu dirindukan.', 'Jl. Ijen No. 18, Klojen, Kota Malang', -7.9535, 112.6094, '6281234567890', 'Senin sampai Sabtu, pukul 07.00 sampai 20.00');
