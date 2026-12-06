@@ -58,14 +58,14 @@ begin
   insert into public.menu_items
     (store_id, category_id, name, description, price, image_url, is_available, sort_order)
   values
-    (sid, cat_makanan, 'Nasi Campur Nusa', 'Nasi hangat, ayam suwir, telur bumbu bali, dan sambal.', 18000, null, true, 1),
-    (sid, cat_makanan, 'Nasi Goreng Kampung', 'Nasi goreng dengan ikan asin, kangkung, dan telur mata sapi.', 17000, null, true, 2),
-    (sid, cat_makanan, 'Mie Goreng Jawa', 'Mie kuning dengan bumbu bawang, kol, dan ayam.', 15000, null, true, 3),
-    (sid, cat_lauk, 'Ayam Goreng Kremes', 'Ayam ungkep gurih dengan kremesan renyah dan lalapan.', 22000, null, true, 4),
-    (sid, cat_lauk, 'Tempe Mendoan', 'Tempe tipis berbalut adonan, digoreng setengah matang.', 8000, null, true, 5),
-    (sid, cat_lauk, 'Perkedel Kentang', 'Dua potong perkedel kentang goreng.', 6000, null, true, 6),
-    (sid, cat_minum, 'Es Teh Jawa', 'Teh melati dingin dengan gula batu.', 5000, null, true, 7),
-    (sid, cat_minum, 'Jeruk Peras', 'Jeruk peras segar, bisa panas atau dingin.', 7000, null, false, 8);
+    (sid, cat_makanan, 'Nasi Campur Nusa', 'Nasi hangat, ayam suwir, telur bumbu bali, dan sambal.', 18000, 'https://images.pexels.com/photos/37095603/pexels-photo-37095603.jpeg?auto=compress&cs=tinysrgb&w=900', true, 1),
+    (sid, cat_makanan, 'Nasi Goreng Kampung', 'Nasi goreng dengan ikan asin, kangkung, dan telur mata sapi.', 17000, 'https://images.pexels.com/photos/1640772/pexels-photo-1640772.jpeg?auto=compress&cs=tinysrgb&w=900', true, 2),
+    (sid, cat_makanan, 'Mie Goreng Jawa', 'Mie kuning dengan bumbu bawang, kol, dan ayam.', 15000, 'https://images.pexels.com/photos/2347311/pexels-photo-2347311.jpeg?auto=compress&cs=tinysrgb&w=900', true, 3),
+    (sid, cat_lauk, 'Ayam Goreng Kremes', 'Ayam ungkep gurih dengan kremesan renyah dan lalapan.', 22000, 'https://images.pexels.com/photos/9872916/pexels-photo-9872916.jpeg?auto=compress&cs=tinysrgb&w=900', true, 4),
+    (sid, cat_lauk, 'Tempe Mendoan', 'Tempe tipis berbalut adonan, digoreng setengah matang.', 8000, 'https://images.pexels.com/photos/376464/pexels-photo-376464.jpeg?auto=compress&cs=tinysrgb&w=900', true, 5),
+    (sid, cat_lauk, 'Perkedel Kentang', 'Dua potong perkedel kentang goreng.', 6000, 'https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?auto=compress&cs=tinysrgb&w=900', true, 6),
+    (sid, cat_minum, 'Es Teh Jawa', 'Teh melati dingin dengan gula batu.', 5000, 'https://images.pexels.com/photos/1417945/pexels-photo-1417945.jpeg?auto=compress&cs=tinysrgb&w=900', true, 7),
+    (sid, cat_minum, 'Jeruk Peras', 'Jeruk peras segar, bisa panas atau dingin.', 7000, 'https://images.pexels.com/photos/1059905/pexels-photo-1059905.jpeg?auto=compress&cs=tinysrgb&w=900', false, 8);
 
   raise notice 'Seed selesai: 3 kategori dan 8 menu ditambahkan.';
 end $$;
