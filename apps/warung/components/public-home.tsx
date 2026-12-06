@@ -7,6 +7,7 @@ import {
   Clock3,
   MapPin,
   MessageCircle,
+  Quote,
   Search,
   Star,
   Utensils,
@@ -19,6 +20,24 @@ function whatsappUrl(value: string | null) {
   const phone = value?.replace(/\D/g, "")
   return phone ? `https://wa.me/${phone}` : "#kontak"
 }
+
+const publicComments = [
+  {
+    name: "Dina",
+    detail: "Pelanggan setia",
+    text: "Masakannya terasa seperti masakan rumah sendiri. Lauknya enak dan sambalnya bikin ingin tambah nasi.",
+  },
+  {
+    name: "Rizky",
+    detail: "Pelanggan lokal",
+    text: "Pilihan menunya lengkap, porsinya pas, dan rasanya konsisten. Cocok untuk makan pagi sebelum beraktivitas.",
+  },
+  {
+    name: "Sari",
+    detail: "Pelanggan baru",
+    text: "Pelayanannya ramah dan tempatnya nyaman. Sekarang Warung Makan Bu SUL jadi salah satu tempat makan favorit saya.",
+  },
+]
 
 function MenuCard({ item, categories, index }: { item: MenuItem; categories: Category[]; index: number }) {
   const category = categories.find((entry) => entry.id === item.category_id)?.name
@@ -132,6 +151,31 @@ export function PublicHome({ store, categories, menu }: { store: Store; categori
           </div>
           <div className="flex flex-wrap gap-3">
             {store.google_maps_url && <a href={store.google_maps_url} target="_blank" rel="noreferrer" className="inline-flex h-11 items-center gap-2 rounded-full bg-[var(--green)] px-5 text-sm font-bold text-white transition hover:bg-[var(--green-deep)]"><Star className="size-4" /> Lihat & beri rating di Google</a>}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[var(--paper)] px-5 py-20 sm:px-8 lg:py-24">
+        <div className="mx-auto max-w-[1100px]">
+          <div className="mb-9 max-w-2xl">
+            <p className="eyebrow text-[var(--orange)]">Cerita dari pelanggan</p>
+            <h2 className="display mt-2 text-5xl text-[var(--ink)]">Komentar publik</h2>
+            <p className="mt-4 leading-relaxed text-[var(--muted)]">Beberapa cerita pelanggan tentang rasa rumahan dan suasana hangat di {store.name}.</p>
+          </div>
+          <div className="grid gap-5 md:grid-cols-3">
+            {publicComments.map((comment) => (
+              <article key={comment.name} className="relative rounded-3xl border border-[var(--line)] bg-white p-6 shadow-sm">
+                <Quote className="absolute right-5 top-5 size-8 text-[var(--orange)]/25" />
+                <div className="mb-4 flex gap-1 text-[var(--orange)]" aria-label="5 dari 5 bintang">
+                  {Array.from({ length: 5 }, (_, index) => <Star key={index} className="size-4 fill-current" />)}
+                </div>
+                <p className="min-h-28 text-sm leading-relaxed text-[var(--ink)]">“{comment.text}”</p>
+                <div className="mt-5 border-t border-[var(--line)] pt-4">
+                  <p className="font-bold text-[var(--green)]">{comment.name}</p>
+                  <p className="mt-1 text-xs text-[var(--muted)]">{comment.detail}</p>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
