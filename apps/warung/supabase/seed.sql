@@ -19,7 +19,7 @@ begin
 
   insert into public.store (
     owner_id, name, tagline, address, latitude, longitude,
-    whatsapp, instagram, opening_hours, google_maps_url, gofood_url,
+    whatsapp, instagram, opening_hours, google_maps_url,
     google_rating, google_review_count, is_open
   )
   values (
@@ -33,7 +33,6 @@ begin
     '@warungnasibusul',
     'Senin sampai Sabtu, pukul 06.00 sampai 15.00',
     'https://share.google/2CDU3IDkQTrNIMUGE',
-    'https://gofood.co.id/malang/restaurant/warung-bu-sul-391ea58a-a04f-412a-8d21-ea66454157b2',
     4.8,
     18,
     true

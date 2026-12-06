@@ -98,7 +98,6 @@ export function PublicHome({ store, categories, menu }: { store: Store; categori
             <div className="mt-9 flex flex-wrap gap-3">
               <a href="#menu" className="inline-flex h-13 items-center gap-2 rounded-full bg-[var(--lime)] px-8 text-sm font-bold text-[var(--green)] transition hover:-translate-y-1 hover:shadow-lg hover:shadow-black/20">Lihat menu <ArrowUpRight className="size-4" /></a>
               <a href="#lokasi" className="inline-flex h-13 items-center gap-2 rounded-full border border-white/70 px-8 text-sm font-bold text-white transition hover:-translate-y-1 hover:bg-white/10">Lihat lokasi</a>
-              {store.gofood_url && <a href={store.gofood_url} target="_blank" rel="noreferrer" className="inline-flex h-13 items-center gap-2 rounded-full border border-[var(--lime)]/60 px-8 text-sm font-bold text-[var(--lime)] transition hover:-translate-y-1 hover:bg-[var(--lime)]/10">Pesan GoFood <ArrowUpRight className="size-4" /></a>}
             </div>
           </div>
 
@@ -133,7 +132,6 @@ export function PublicHome({ store, categories, menu }: { store: Store; categori
           </div>
           <div className="flex flex-wrap gap-3">
             {store.google_maps_url && <a href={store.google_maps_url} target="_blank" rel="noreferrer" className="inline-flex h-11 items-center gap-2 rounded-full bg-[var(--green)] px-5 text-sm font-bold text-white transition hover:bg-[var(--green-deep)]"><Star className="size-4" /> Lihat & beri rating di Google</a>}
-            {store.gofood_url && <a href={store.gofood_url} target="_blank" rel="noreferrer" className="inline-flex h-11 items-center gap-2 rounded-full border border-[var(--line)] px-5 text-sm font-bold text-[var(--green)] transition hover:border-[var(--green)]"><ArrowUpRight className="size-4" /> Buka GoFood</a>}
           </div>
         </div>
       </section>

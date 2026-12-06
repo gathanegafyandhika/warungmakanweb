@@ -1,9 +1,11 @@
--- Integrasi link Google Maps, GoFood, dan ringkasan rating Google.
+-- Integrasi link Google Maps dan ringkasan rating Google.
 -- Jalankan sekali di Supabase SQL Editor setelah schema.sql.
 
 alter table public.store
+  drop column if exists gofood_url;
+
+alter table public.store
   add column if not exists google_maps_url text,
-  add column if not exists gofood_url text,
   add column if not exists google_rating numeric(2,1),
   add column if not exists google_review_count integer;
 
@@ -21,7 +23,6 @@ alter table public.store
 
 update public.store
 set google_maps_url = 'https://share.google/2CDU3IDkQTrNIMUGE',
-    gofood_url = 'https://gofood.co.id/malang/restaurant/warung-bu-sul-391ea58a-a04f-412a-8d21-ea66454157b2',
     google_rating = 4.8,
     google_review_count = 18
 where name ilike '%bu%sul%';

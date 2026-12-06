@@ -73,7 +73,6 @@ export type Store = {
   instagram: string | null
   opening_hours: string | null
   google_maps_url: string | null
-  gofood_url: string | null
   google_rating: number | null
   google_review_count: number | null
   is_open: boolean
@@ -91,7 +90,6 @@ export const demoStore: Store = {
   instagram: "@warungnasibusul",
   opening_hours: "Senin sampai Sabtu, pukul 06.00 sampai 15.00",
   google_maps_url: "https://share.google/2CDU3IDkQTrNIMUGE",
-  gofood_url: "https://gofood.co.id/malang/restaurant/warung-bu-sul-391ea58a-a04f-412a-8d21-ea66454157b2",
   google_rating: 4.8,
   google_review_count: 18,
   is_open: true,

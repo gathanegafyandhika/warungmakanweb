@@ -17,7 +17,6 @@ const fields: { name: keyof StoreInput; label: string; placeholder: string; type
   { name: "whatsapp", label: "Nomor WhatsApp", placeholder: "6281234567890" },
   { name: "instagram", label: "Instagram", placeholder: "@namaakun" },
   { name: "google_maps_url", label: "Link Google Maps", placeholder: "https://maps.app.goo.gl/..." },
-  { name: "gofood_url", label: "Link GoFood", placeholder: "https://gofood.co.id/..." },
   { name: "opening_hours", label: "Jadwal dan jam buka", placeholder: "Contoh: Senin sampai Sabtu, pukul 06.00 sampai 15.00" },
 ]
 
@@ -34,7 +33,6 @@ export function StoreForm({ store, adminMode = false }: { store: Store; adminMod
       whatsapp: store.whatsapp ?? "",
       instagram: store.instagram ?? "",
       google_maps_url: store.google_maps_url ?? "",
-      gofood_url: store.gofood_url ?? "",
       google_rating: store.google_rating ?? null,
       google_review_count: store.google_review_count ?? null,
       opening_hours: store.opening_hours ?? "",

@@ -83,7 +83,7 @@ Isi `.env.local` pada langkah [Environment variables](#7-environment-variables).
    - Membuat tabel `audit_logs` dan trigger system logs.
    - Menambahkan policy admin untuk pengelolaan sistem.
 5. Jalankan file `apps/warung/supabase/stock.sql` untuk mengaktifkan manajemen stok.
-6. Jalankan `apps/warung/supabase/ratings.sql` untuk menambahkan link Google Maps, link GoFood, serta rating Google dan jumlah ulasan.
+6. Jalankan `apps/warung/supabase/ratings.sql` untuk menambahkan link Google Maps, rating Google, dan jumlah ulasan.
 7. Buka **Authentication → Users**, lalu buat user pertama.
 8. Promosikan user tersebut menjadi admin:
 
@@ -93,7 +93,7 @@ set role = 'admin'
 where email = 'email-admin@example.com';
 ```
 
-9. Opsional: jalankan `apps/warung/supabase/seed.sql` untuk mengisi contoh toko, kategori, menu, link GoFood, dan rating Google. Seed memakai user pertama di `auth.users`.
+9. Opsional: jalankan `apps/warung/supabase/seed.sql` untuk mengisi contoh toko, kategori, menu, link Google Maps, dan rating Google. Seed memakai user pertama di `auth.users`.
 
 10. Buka **Authentication → Providers → Email**, matikan **Enable signup** jika aplikasi hanya boleh diakses lewat akun yang dibuat admin.
 
@@ -178,7 +178,7 @@ Atau lewat Supabase:
 - Menu publik dinamis dari Supabase dengan foto, kategori, deskripsi, harga, pencarian, dan filter.
 - Menu favorit dan penanda menu habis berdasarkan ketersediaan atau stok.
 - Peta Leaflet/OpenStreetMap, marker lokasi, serta tautan Google Maps.
-- Link GoFood dan ringkasan rating Google Maps yang dapat diperbarui oleh seller/admin.
+- Link Google Maps dan ringkasan rating Google yang dapat diperbarui oleh seller/admin.
 - Layout responsif untuk desktop dan mobile.
 
 ### Fitur penjual
@@ -376,7 +376,7 @@ apps/warung/
 │   ├── schema.sql          # Tabel, RLS, storage
 │   ├── admin.sql           # Profiles, role, policy admin, index
 │   ├── stock.sql           # Kolom stok, log, RPC atomik, reset
-│   ├── ratings.sql         # Link Google Maps, GoFood, dan rating
+│   ├── ratings.sql         # Link Google Maps dan rating
 │   └── seed.sql            # Data contoh
 └── .env.example
 ```

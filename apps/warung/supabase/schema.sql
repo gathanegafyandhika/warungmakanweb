@@ -15,7 +15,6 @@ create table if not exists public.store (
   instagram text,
   opening_hours text,
   google_maps_url text,
-  gofood_url text,
   google_rating numeric(2,1) check (google_rating between 0 and 5),
   google_review_count integer check (google_review_count >= 0),
   is_open boolean not null default true,

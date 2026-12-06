@@ -33,7 +33,6 @@ export const storeSchema = z.object({
     .regex(/^$|^[0-9+()\s-]{8,20}$/, "Nomor WhatsApp tidak valid."),
   instagram: z.string().trim().max(60, "Instagram maksimal 60 karakter."),
   google_maps_url: z.string().trim().url("Link Google Maps tidak valid.").or(z.literal("")),
-  gofood_url: z.string().trim().url("Link GoFood tidak valid.").or(z.literal("")),
   google_rating: z.number().min(0).max(5).nullable(),
   google_review_count: z.number().int().min(0).max(10_000_000).nullable(),
   opening_hours: z

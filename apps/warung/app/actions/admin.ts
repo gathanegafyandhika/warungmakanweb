@@ -85,7 +85,6 @@ export async function saveAdminStore(storeId: string, input: StoreInput): Promis
     whatsapp: blankToNull(parsed.data.whatsapp),
     instagram: blankToNull(parsed.data.instagram),
     google_maps_url: blankToNull(parsed.data.google_maps_url),
-    gofood_url: blankToNull(parsed.data.gofood_url),
     google_rating: parsed.data.google_rating ?? null,
     google_review_count: parsed.data.google_review_count ?? null,
     opening_hours: blankToNull(parsed.data.opening_hours),
