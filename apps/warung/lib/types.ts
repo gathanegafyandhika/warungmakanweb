@@ -36,8 +36,14 @@ export type StockLog = {
   menu_name?: string
 }
 
+/**
+ * Calculates the effective public availability of a menu.
+ *
+ * `is_available` is the manual switch, while stock is an additional
+ * restriction when stock tracking is enabled. Both conditions must pass.
+ */
 export function isMenuAvailable(item: MenuItem) {
-  return item.track_stock ? (item.stock ?? 0) > 0 : item.is_available
+  return item.is_available && (!item.track_stock || (item.stock ?? 0) > 0)
 }
 
 export function isStockLow(item: MenuItem) {

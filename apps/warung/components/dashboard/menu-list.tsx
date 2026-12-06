@@ -32,7 +32,13 @@ export function MenuList({ menu, categories }: { menu: MenuItem[]; categories: C
         sort_order: item.sort_order,
       })
       if (result.ok) {
-        toast.success(item.is_available ? `${item.name} ditandai habis.` : `${item.name} tersedia lagi.`)
+        toast.success(
+          item.is_available
+            ? `${item.name} dinonaktifkan.`
+            : item.track_stock && (item.stock ?? 0) === 0
+              ? `${item.name} diaktifkan. Tambahkan stok agar tampil tersedia.`
+              : `${item.name} tersedia lagi.`,
+        )
         router.refresh()
       } else {
         toast.error(result.message)
@@ -70,7 +76,7 @@ export function MenuList({ menu, categories }: { menu: MenuItem[]; categories: C
         <table className="seller-table min-w-[760px]"><thead><tr><th>MENU</th><th>KATEGORI</th><th>HARGA</th><th>STATUS</th><th></th></tr></thead><tbody>
           {menu.map((item) => (
             <tr key={item.id}>
-              <td><div className="flex items-center gap-3"><div className="size-12 shrink-0 overflow-hidden rounded-xl bg-[var(--cream)]">{item.image_url ? <img src={item.image_url} alt={item.name} className="h-full w-full object-cover" /> : null}</div><div><b>{item.name}</b>{isStockLow(item) && <small className="block text-amber-700">Stok menipis</small>}</div></div></td>
+              <td><div className="flex items-center gap-3"><div className="size-12 shrink-0 overflow-hidden rounded-xl bg-[var(--cream)]">{item.image_url ? <img src={item.image_url} alt={item.name} className="h-full w-full object-cover" /> : null}</div><div><b>{item.name}</b>{item.track_stock && (item.stock ?? 0) === 0 ? <small className="block text-red-600">Stok habis</small> : isStockLow(item) && <small className="block text-amber-700">Stok menipis</small>}</div></div></td>
               <td>{categories.find((c) => c.id === item.category_id)?.name ?? "Tanpa kategori"}</td>
               <td className="font-bold text-[var(--green)]">{formatRupiah(item.price)}</td>
               <td><button onClick={() => toggle(item)} disabled={pending} className={`inline-flex items-center gap-2 bg-transparent text-xs font-semibold ${isMenuAvailable(item) ? "" : "text-[var(--orange)]"}`}><span className={`size-2 rounded-full ${isMenuAvailable(item) ? "bg-[var(--green)]" : "bg-[var(--orange)]"}`} />{isMenuAvailable(item) ? "Tersedia" : "Habis"}</button></td>

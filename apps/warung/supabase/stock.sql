@@ -80,9 +80,11 @@ begin
   else next_stock := current_item.stock + delta;
   end if;
   if next_stock < 0 then raise exception 'Stok tidak cukup'; end if;
+  -- `is_available` is the manual availability switch. Stock is an
+  -- additional public availability condition and is evaluated by the app.
+  -- Do not overwrite the manual switch when stock changes.
   update public.menu_items
-    set stock = next_stock,
-        is_available = case when track_stock then next_stock > 0 else is_available end
+    set stock = next_stock
     where id = p_item_id
     returning * into current_item;
   insert into public.stock_logs(menu_item_id, store_id, type, amount, stock_before, stock_after, note, actor_id)
@@ -107,8 +109,7 @@ begin
     where track_stock and stock <> daily_stock
   ), updated as (
     update public.menu_items item
-    set stock = item.daily_stock,
-        is_available = case when item.track_stock then item.daily_stock > 0 else item.is_available end
+    set stock = item.daily_stock
     from before
     where item.id = before.id
     returning item.id, item.store_id, item.stock as new_stock

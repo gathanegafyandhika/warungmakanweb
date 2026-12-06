@@ -137,7 +137,7 @@ export function MenuForm({
 
         <div className="sm:col-span-2 rounded-2xl bg-[var(--cream)] p-4">
           <p className="text-sm font-bold">Manajemen stok</p>
-          <p className="mt-1 text-xs text-[var(--muted)]">Stok 0 otomatis tampil sebagai habis di halaman publik.</p>
+          <p className="mt-1 text-xs text-[var(--muted)]">Menu tampil tersedia jika status manual aktif dan, bila stok dilacak, stok masih lebih dari 0.</p>
           <div className="mt-4 grid gap-4 sm:grid-cols-4">
             <label className="text-xs font-semibold">Stok saat ini<input type="number" min="0" className="seller-input mt-1.5 w-full bg-white text-sm" {...register("stock", { valueAsNumber: true })} /></label>
             <label className="text-xs font-semibold">Target harian<input type="number" min="0" className="seller-input mt-1.5 w-full bg-white text-sm" {...register("daily_stock", { valueAsNumber: true })} /></label>
