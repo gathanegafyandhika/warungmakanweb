@@ -11,11 +11,12 @@ Dibangun dengan Next.js 16 App Router, Supabase, Tailwind CSS v4, dan Leaflet.
 4. [Menjalankan aplikasi](#4-menjalankan-aplikasi)
 5. [Membuat akun admin](#5-membuat-akun-admin)
 6. [Membuat akun penjual](#6-membuat-akun-penjual)
-7. [Environment variables](#7-environment-variables)
-8. [Deploy ke Vercel](#8-deploy-ke-vercel)
-9. [Verifikasi](#9-verifikasi)
-10. [Troubleshooting](#10-troubleshooting)
-11. [Struktur proyek](#11-struktur-proyek)
+7. [Fitur lengkap](#7-fitur-lengkap)
+8. [Environment variables](#8-environment-variables)
+9. [Deploy ke Vercel](#9-deploy-ke-vercel)
+10. [Verifikasi](#10-verifikasi)
+11. [Troubleshooting](#11-troubleshooting)
+12. [Struktur proyek](#12-struktur-proyek)
 
 ## 1. Persyaratan
 
@@ -76,11 +77,12 @@ Isi `.env.local` pada langkah [Environment variables](#7-environment-variables).
    - Membuat bucket publik dengan batas 2 MB dan format JPEG/PNG/WebP.
    - Membatasi folder upload agar seller hanya dapat menulis ke folder store miliknya.
 4. Jalankan file `apps/warung/supabase/admin.sql`.
-5. Jalankan file `apps/warung/supabase/stock.sql` untuk mengaktifkan manajemen stok.
    - Membuat tabel `profiles`.
    - Membuat role `admin` dan `seller`.
    - Membuat trigger profil otomatis untuk user baru.
-   - Menambahkan policy admin.
+   - Membuat tabel `audit_logs` dan trigger system logs.
+   - Menambahkan policy admin untuk pengelolaan sistem.
+5. Jalankan file `apps/warung/supabase/stock.sql` untuk mengaktifkan manajemen stok.
 6. Buka **Authentication → Users**, lalu buat user pertama.
 7. Promosikan user tersebut menjadi admin:
 
@@ -148,17 +150,17 @@ where email = 'email-admin@example.com';
 3. Login melalui `/login`.
 4. Admin otomatis diarahkan ke `/admin`.
 
-Admin dapat membuat akun penjual dari menu **Akun penjual**. Fitur ini membutuhkan `SUPABASE_SERVICE_ROLE_KEY` di server.
+Administrasi akun tetap tersedia secara internal untuk kebutuhan pengelolaan role, tetapi navigasi utama admin berfokus pada pengaturan warung dan system logs. Fitur pembuatan akun membutuhkan `SUPABASE_SERVICE_ROLE_KEY` di server.
 
 ## 6. Membuat akun penjual
 
 Lewat panel admin:
 
 1. Login sebagai admin.
-2. Buka `/admin/penjual`.
+2. Buka `/admin/penjual` jika administrasi akun diperlukan.
 3. Klik **Tambah penjual**.
 4. Isi nama, email, dan password.
-5. Penjual langsung bisa login.
+5. Penjual langsung bisa login dan mengatur warungnya.
 
 Atau lewat Supabase:
 
@@ -167,7 +169,57 @@ Atau lewat Supabase:
 3. Profil `seller` dibuat otomatis oleh trigger.
 4. Penjual login dan melengkapi profil toko dari `/dashboard/profil`.
 
-## 7. Environment variables
+## 7. Fitur lengkap
+
+### Fitur halaman publik
+
+- Branding Bu'Sul, status buka/tutup, jam operasional, alamat, kontak, dan tautan sosial.
+- Menu publik dinamis dari Supabase dengan foto, kategori, deskripsi, harga, pencarian, dan filter.
+- Menu favorit dan penanda menu habis berdasarkan ketersediaan atau stok.
+- Peta Leaflet/OpenStreetMap, marker lokasi, serta tautan Google Maps.
+- Layout responsif untuk desktop dan mobile.
+
+### Fitur penjual
+
+- Role `seller` dengan akses terbatas pada warung miliknya sendiri.
+- Pengaturan nama, tagline, alamat, jam operasional, status buka, WhatsApp, dan Instagram.
+- Pengaturan latitude/longitude melalui input, klik peta, geser marker, dan lokasi perangkat.
+- CRUD menu dan kategori.
+- Pengaturan harga, deskripsi, urutan, status tersedia, pelacakan stok, satuan, target harian, stok minimum, dan foto.
+- Upload foto JPG/PNG/WebP maksimal 2 MB melalui Supabase Storage signed upload URL.
+- Perubahan stok masuk, keluar, koreksi, catatan, validasi stok non-negatif, dan riwayat perubahan.
+- Reset stok harian otomatis melalui Vercel Cron.
+
+### Fitur admin
+
+- Role `admin` dengan akses lintas warung.
+- Ringkasan jumlah warung, menu, warung buka, dan jumlah audit log.
+- Pengaturan informasi warung, lokasi, kategori, menu, foto, harga, status, dan stok.
+- Pemantauan stok lintas warung.
+- System logs di `/admin/system-logs` yang menampilkan waktu, aktor, role, aksi, data lama, dan data baru.
+- RLS dan pemeriksaan role pada layout serta setiap Server Action.
+
+### Daftar route
+
+| Area | Route |
+|---|---|
+| Publik | `/` |
+| Login | `/login` |
+| Dashboard penjual | `/dashboard` |
+| Profil penjual | `/dashboard/profil` |
+| Lokasi penjual | `/dashboard/lokasi` |
+| Menu penjual | `/dashboard/menu` |
+| Tambah/edit menu | `/dashboard/menu/baru`, `/dashboard/menu/[id]` |
+| Kategori penjual | `/dashboard/kategori` |
+| Stok penjual | `/dashboard/stok` |
+| Dashboard admin | `/admin` |
+| Kelola warung admin | `/admin/warung`, `/admin/warung/[id]` |
+| System logs | `/admin/system-logs` |
+| Administrasi seller | `/admin/penjual` |
+| Stok lintas warung | `/admin/stok` |
+| Cron reset stok | `/api/cron/daily-stock-reset` |
+
+## 8. Environment variables
 
 Untuk lokal, buat `apps/warung/.env.local`:
 
@@ -195,7 +247,7 @@ Tanpa `SUPABASE_SERVICE_ROLE_KEY`, panel admin tetap bisa dibuka, tetapi pembuat
 
 Tanpa dua variabel `NEXT_PUBLIC_SUPABASE_*`, halaman publik menampilkan data contoh dan halaman login menampilkan petunjuk setup.
 
-## 8. Deploy ke Vercel
+## 9. Deploy ke Vercel
 
 1. Push repository ke GitHub.
 2. Di Vercel: **Add New Project** → import repository.
@@ -220,7 +272,7 @@ Jika Vercel tidak mendeteksi workspace pnpm, atur manual:
 | Build Command | `cd ../.. && corepack pnpm --filter warung build` |
 | Output Directory | `.next` |
 
-## 9. Verifikasi
+## 10. Verifikasi
 
 Jalankan dari root repository:
 
@@ -235,11 +287,13 @@ Cek manual:
 - `/dashboard` tanpa login diarahkan ke `/login`.
 - Seller dapat mengubah profil, lokasi, menu, dan kategori.
 - Admin dapat membuka `/admin`.
-- Admin dapat membuat akun penjual.
+- Admin dapat mengatur warung, lokasi, kategori, menu, foto, dan stok.
+- Admin dapat membuka `/admin/system-logs` setelah `admin.sql` dijalankan.
+- Perubahan baru muncul pada audit log setelah trigger audit aktif.
 - Akun penjual nonaktif tidak bisa membuka dashboard.
 - `/admin` tidak bisa dibuka oleh seller.
 
-## 10. Troubleshooting
+## 11. Troubleshooting
 
 ### Halaman menampilkan “Supabase belum terhubung”
 
@@ -249,6 +303,10 @@ Pastikan file berada di `apps/warung/.env.local`, lalu restart `pnpm dev`.
 ### Login berhasil tetapi kembali ke halaman login
 
 Jalankan `supabase/admin.sql`. Tanpa tabel `profiles`, pengecekan role gagal.
+
+### “System logs belum menampilkan data”
+
+Pastikan blok audit pada `supabase/admin.sql` sudah dijalankan setelah tabel role tersedia. Cek bahwa tabel `audit_logs`, policy `admin read audit logs`, dan trigger `audit_store_changes`, `audit_category_changes`, `audit_menu_changes`, serta `audit_profile_changes` sudah ada.
 
 ### “Akses admin diperlukan”
 
@@ -286,7 +344,7 @@ where email = 'email-admin@example.com';
 
 Hentikan proses lain yang memakai port tersebut, atau ubah script `dev` di `apps/warung/package.json`.
 
-## 11. Struktur proyek
+## 12. Struktur proyek
 
 ```text
 apps/warung/
