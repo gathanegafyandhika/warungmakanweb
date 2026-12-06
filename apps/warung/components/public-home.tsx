@@ -8,6 +8,7 @@ import {
   MapPin,
   MessageCircle,
   Search,
+  Star,
   Utensils,
 } from "lucide-react"
 import { MapView } from "@/components/map-view"
@@ -97,6 +98,7 @@ export function PublicHome({ store, categories, menu }: { store: Store; categori
             <div className="mt-9 flex flex-wrap gap-3">
               <a href="#menu" className="inline-flex h-13 items-center gap-2 rounded-full bg-[var(--lime)] px-8 text-sm font-bold text-[var(--green)] transition hover:-translate-y-1 hover:shadow-lg hover:shadow-black/20">Lihat menu <ArrowUpRight className="size-4" /></a>
               <a href="#lokasi" className="inline-flex h-13 items-center gap-2 rounded-full border border-white/70 px-8 text-sm font-bold text-white transition hover:-translate-y-1 hover:bg-white/10">Lihat lokasi</a>
+              {store.gofood_url && <a href={store.gofood_url} target="_blank" rel="noreferrer" className="inline-flex h-13 items-center gap-2 rounded-full border border-[var(--lime)]/60 px-8 text-sm font-bold text-[var(--lime)] transition hover:-translate-y-1 hover:bg-[var(--lime)]/10">Pesan GoFood <ArrowUpRight className="size-4" /></a>}
             </div>
           </div>
 
@@ -116,6 +118,23 @@ export function PublicHome({ store, categories, menu }: { store: Store; categori
           <div><p className="text-xs font-extrabold uppercase tracking-wider text-[var(--green)]">Jam buka</p><p className="mt-1 font-bold text-[var(--ink)]">{formatOpeningHours(store.opening_hours)}</p></div>
           <div><p className="text-xs font-extrabold uppercase tracking-wider text-[var(--green)]">Alamat</p><p className="mt-1 font-bold text-[var(--ink)]">{store.address}</p></div>
           <div className="sm:text-right"><p className="text-xs font-extrabold uppercase tracking-wider text-[var(--green)]">WhatsApp</p><p className="mt-1 font-bold text-[var(--ink)]">{store.whatsapp ?? "Tersedia saat jam buka"}</p></div>
+        </div>
+      </section>
+
+      <section className="bg-[var(--paper)] px-5 py-8 sm:px-8">
+        <div className="mx-auto flex max-w-[1100px] flex-wrap items-center justify-between gap-5 rounded-3xl border border-[var(--line)] bg-white p-5 shadow-sm sm:p-6">
+          <div>
+            <p className="eyebrow text-[var(--orange)]">Ulasan pelanggan</p>
+            <div className="mt-2 flex items-center gap-3">
+              <Star className="size-6 fill-[var(--orange)] text-[var(--orange)]" />
+              <span className="display text-3xl font-bold text-[var(--ink)]">{store.google_rating?.toFixed(1) ?? "—"}</span>
+              <span className="text-sm text-[var(--muted)]">{store.google_rating === null ? "Belum ada rating" : `dari 5 · ${store.google_review_count ?? 0} ulasan Google`}</span>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            {store.google_maps_url && <a href={store.google_maps_url} target="_blank" rel="noreferrer" className="inline-flex h-11 items-center gap-2 rounded-full bg-[var(--green)] px-5 text-sm font-bold text-white transition hover:bg-[var(--green-deep)]"><Star className="size-4" /> Lihat & beri rating di Google</a>}
+            {store.gofood_url && <a href={store.gofood_url} target="_blank" rel="noreferrer" className="inline-flex h-11 items-center gap-2 rounded-full border border-[var(--line)] px-5 text-sm font-bold text-[var(--green)] transition hover:border-[var(--green)]"><ArrowUpRight className="size-4" /> Buka GoFood</a>}
+          </div>
         </div>
       </section>
 
@@ -144,7 +163,7 @@ export function PublicHome({ store, categories, menu }: { store: Store; categori
         </div>
       </section>
 
-      <section id="lokasi" className="bg-[var(--paper)] px-5 py-20 sm:px-8 lg:py-28"><div className="mx-auto grid max-w-[1100px] gap-10 lg:grid-cols-[.85fr_1.15fr] lg:items-center"><div><p className="eyebrow text-[var(--orange)]">Mampir, yuk</p><h2 className="display mt-2 text-5xl leading-tight text-[var(--ink)]">Temukan kami<br /><span className="text-[var(--green)]">di Kota Malang.</span></h2><p className="mt-6 max-w-sm leading-relaxed text-[var(--muted)]">{store.address}</p><a target="_blank" rel="noreferrer" href={googleMapsUrl(store.latitude, store.longitude)} className="mt-8 inline-flex h-13 items-center gap-2 rounded-full bg-[var(--green)] px-7 text-sm font-bold text-white transition hover:-translate-y-1 hover:bg-[var(--green-deep)]"><MapPin className="size-4" /> Buka di Google Maps</a></div><div className="overflow-hidden rounded-[2rem] border-[10px] border-white bg-white shadow-xl"><MapView store={store} /></div></div></section>
+      <section id="lokasi" className="bg-[var(--paper)] px-5 py-20 sm:px-8 lg:py-28"><div className="mx-auto grid max-w-[1100px] gap-10 lg:grid-cols-[.85fr_1.15fr] lg:items-center"><div><p className="eyebrow text-[var(--orange)]">Mampir, yuk</p><h2 className="display mt-2 text-5xl leading-tight text-[var(--ink)]">Temukan kami<br /><span className="text-[var(--green)]">di Kota Malang.</span></h2><p className="mt-6 max-w-sm leading-relaxed text-[var(--muted)]">{store.address}</p><div className="mt-8 flex flex-wrap gap-3"> <a target="_blank" rel="noreferrer" href={store.google_maps_url ?? googleMapsUrl(store.latitude, store.longitude)} className="inline-flex h-13 items-center gap-2 rounded-full bg-[var(--green)] px-7 text-sm font-bold text-white transition hover:-translate-y-1 hover:bg-[var(--green-deep)]"><MapPin className="size-4" /> Buka di Google Maps</a>{store.google_maps_url && <a target="_blank" rel="noreferrer" href={store.google_maps_url} className="inline-flex h-13 items-center gap-2 rounded-full border border-[var(--green)] px-6 text-sm font-bold text-[var(--green)] transition hover:bg-[var(--green)] hover:text-white"><Star className="size-4" /> Beri rating</a>}</div></div><div className="overflow-hidden rounded-[2rem] border-[10px] border-white bg-white shadow-xl"><MapView store={store} /></div></div></section>
       <section id="kontak" className="bg-[var(--orange)] px-5 py-16 text-white sm:px-8"><div className="mx-auto flex max-w-[1100px] flex-col gap-8 sm:flex-row sm:items-center sm:justify-between"><div><p className="eyebrow text-white/70">Pesan meja atau tanya menu</p><h2 className="display mt-2 text-5xl">Sapa kami.</h2></div><div className="flex flex-wrap gap-3"><a target="_blank" rel="noreferrer" href={whatsappUrl(store.whatsapp)} className="inline-flex h-13 items-center gap-2 rounded-full bg-white px-6 text-sm font-bold text-[var(--green)] transition hover:-translate-y-1"><MessageCircle className="size-4" /> WhatsApp</a>{store.instagram && <a target="_blank" rel="noreferrer" href={instagramUrl} className="inline-flex h-13 items-center gap-2 rounded-full border border-white/60 px-6 text-sm font-bold transition hover:-translate-y-1 hover:border-white"><Camera className="size-4" /> Instagram</a>}</div></div></section>
       <footer className="bg-[var(--green-deep)] px-5 py-8 text-white sm:px-8"><div className="mx-auto flex max-w-[1100px] flex-wrap items-center justify-between gap-5"><a href="#atas" className="display text-2xl">{store.name}<span className="text-[var(--lime)]">.</span></a><div className="flex gap-6 text-sm text-[var(--soft-blue)]"><a href="#menu" className="hover:text-white">Menu</a><a href="#lokasi" className="hover:text-white">Lokasi</a><a href="#kontak" className="hover:text-white">Kontak</a></div></div><div className="mx-auto mt-6 max-w-[1100px] border-t border-white/15 pt-5 text-xs text-[var(--soft-blue)]">© {new Date().getFullYear()} {store.name}. Dibuat dengan rasa.</div></footer>
     </main>

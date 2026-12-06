@@ -177,6 +177,7 @@ Atau lewat Supabase:
 - Menu publik dinamis dari Supabase dengan foto, kategori, deskripsi, harga, pencarian, dan filter.
 - Menu favorit dan penanda menu habis berdasarkan ketersediaan atau stok.
 - Peta Leaflet/OpenStreetMap, marker lokasi, serta tautan Google Maps.
+- Link GoFood dan ringkasan rating Google Maps yang dapat diperbarui oleh seller/admin.
 - Layout responsif untuk desktop dan mobile.
 
 ### Fitur penjual

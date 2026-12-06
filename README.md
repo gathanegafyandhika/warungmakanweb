@@ -82,6 +82,7 @@ Admin dapat melihat statistik warung, menu, status buka, jumlah system logs, daf
 - Filter kategori, menu favorit, dan pencarian menu.
 - Status otomatis **Habis hari ini** berdasarkan stok.
 - Peta OpenStreetMap menggunakan Leaflet dengan marker lokasi warung.
+- Tautan GoFood serta ringkasan rating Google Maps dan jumlah ulasan.
 - Tampilan responsif untuk desktop dan mobile.
 - Data publik tetap bersumber dari database production, bukan data demo saat Supabase aktif.
 

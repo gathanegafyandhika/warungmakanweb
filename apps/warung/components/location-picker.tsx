@@ -44,6 +44,10 @@ export function LocationPicker({ store, adminMode = false }: { store: Store; adm
         longitude,
         whatsapp: store.whatsapp ?? "",
         instagram: store.instagram ?? "",
+        google_maps_url: store.google_maps_url ?? "",
+        gofood_url: store.gofood_url ?? "",
+        google_rating: store.google_rating ?? null,
+        google_review_count: store.google_review_count ?? null,
         opening_hours: store.opening_hours ?? "",
         is_open: store.is_open,
       }
